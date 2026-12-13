@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Food Lens – Snack pack</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Thai:wght@400;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#047857}a:hover{color:#065f46}
+button,input{font-family:inherit}
+.fl-piece{transition:background-color .2s ease, transform .2s cubic-bezier(.2,1.5,.4,1)}
+@media (prefers-reduced-motion: reduce){.fl-piece{transition:none}}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F3F7F4; font-family: 'Plus Jakarta Sans', 'Noto Sans Thai', system-ui, sans-serif; color: #0F172A; display: flex; flex-direction: column; overflow: hidden">
+  <div style="flex: 1; display: flex; flex-direction: column; gap: 12px; padding: 16px 16px 12px">
+    <div style="display: flex; align-items: center; gap: 8px">
+      <a href="Snap.dc.html" aria-label="Back to camera" style="width: 44px; height: 44px; border-radius: 22px; background: #FFFFFF; border: 1px solid #D9E5DE; display: flex; align-items: center; justify-content: center; color: #0F172A">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></a>
+      <h1 style="margin: 0; font-size: 18px; font-weight: 800">Snack pack</h1>
+    </div>
+
+    <section aria-label="Product" style="background: #FFFFFF; border-radius: 18px; padding: 12px; display: flex; gap: 14px; align-items: center">
+      <svg width="64" height="82" viewBox="0 0 210 270" aria-hidden="true" style="flex-shrink: 0">
+        <path d="M30 20 l10 -8 l10 8 l10 -8 l10 8 l10 -8 l10 8 l10 -8 l10 8 l10 -8 l10 8 l10 -8 l10 8 l10 -8 l10 8 l10 -8 l10 8 V250 l-10 8 l-10 -8 l-10 8 l-10 -8 l-10 8 l-10 -8 l-10 8 l-10 -8 l-10 8 l-10 -8 l-10 8 l-10 -8 l-10 8 l-10 -8 l-10 8 l-10 -8 Z" fill="#1F6F4A"/>
+        <rect x="48" y="60" width="114" height="60" rx="10" fill="#FFFFFF"/>
+      </svg>
+      <div style="flex: 1; display: flex; flex-direction: column; gap: 4px; min-width: 0">
+        <span style="font-size: 16px; font-weight: 800">Crispy seaweed snack</span>
+        <span style="font-size: 12px; color: #475569">Whole pack 32 g · 10 sheets</span>
+        <span style="align-self: flex-start; font-size: 11px; font-weight: 800; color: #065F46; background: #D1FAE5; padding: 3px 8px; border-radius: 6px">Label read · per 100 g: 520 kcal</span>
+      </div>
+    </section>
+
+    <section aria-label="How much did you eat" style="background: #FFFFFF; border-radius: 20px; padding: 16px; display: flex; flex-direction: column; gap: 12px">
+      <h2 style="margin: 0; font-size: 17px; font-weight: 800">How much did you eat?</h2>
+      <div aria-hidden="true" style="display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 5px">
+        <sc-for list="{{pieces}}" as="pc" hint-placeholder-count="10">
+          <sc-if value="{{pc.on}}" hint-placeholder-val="{{ false }}">
+            <span class="fl-piece" style="height: 30px; border-radius: 6px; background: #1F6F4A; transform: scale(1.06); display: block"></span>
+          </sc-if>
+          <sc-if value="{{pc.off}}" hint-placeholder-val="{{ true }}">
+            <span class="fl-piece" style="height: 30px; border-radius: 6px; background: #E3EEE8; display: block"></span>
+          </sc-if>
+        </sc-for>
+      </div>
+      <label for="fl-amount" style="font-size: 12px; font-weight: 700; color: #475569">Slide, or tap a quick pick</label>
+      <input id="fl-amount" type="range" min="0" max="100" step="10" value="{{pct}}" onChange="{{onSlide}}" aria-valuetext="{{amountText}}" style="width: 100%; height: 44px; margin: 0; accent-color: #047857; cursor: pointer">
+      <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px">
+        <sc-for list="{{picks}}" as="q" hint-placeholder-count="4">
+          <sc-if value="{{q.on}}" hint-placeholder-val="{{ false }}">
+            <button type="button" aria-pressed="true" onClick="{{q.pick}}" style="min-height: 44px; border-radius: 12px; border: 2px solid #047857; background: #047857; color: #FFFFFF; font-size: 13px; font-weight: 800; cursor: pointer">{{q.label}}</button>
+          </sc-if>
+          <sc-if value="{{q.off}}" hint-placeholder-val="{{ true }}">
+            <button type="button" aria-pressed="false" onClick="{{q.pick}}" style="min-height: 44px; border-radius: 12px; border: 2px solid #D9E5DE; background: #FFFFFF; color: #0F172A; font-size: 13px; font-weight: 700; cursor: pointer">{{q.label}}</button>
+          </sc-if>
+        </sc-for>
+      </div>
+      <div role="status" style="display: flex; flex-direction: column; gap: 2px; padding-top: 4px">
+        <span style="font-size: 34px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1">{{kcal}} <span style="font-size: 15px; font-weight: 700; color: #475569">kcal</span></span>
+        <span style="font-size: 13px; font-weight: 600; color: #475569">{{amountText}}</span>
+      </div>
+      <p style="margin: 0; font-size: 14px; font-weight: 700; color: #047857">{{cheer}}</p>
+    </section>
+
+    <section aria-label="Macros eaten" style="background: #FFFFFF; border-radius: 18px; padding: 12px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; text-align: center">
+      <div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 18px; font-weight: 800; color: #1D4ED8">{{p}} g</span><span style="font-size: 11px; font-weight: 600; color: #475569">Protein</span></div>
+      <div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 18px; font-weight: 800; color: #92400E">{{c}} g</span><span style="font-size: 11px; font-weight: 600; color: #475569">Carbs</span></div>
+      <div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 18px; font-weight: 800; color: #6D28D9">{{f}} g</span><span style="font-size: 11px; font-weight: 600; color: #475569">Fat</span></div>
+    </section>
+
+    <p style="margin: 0; font-size: 11px; line-height: 1.5; color: #475569">Values read from the pack's nutrition label. Packs with a barcode are checked against Open Food Facts too.</p>
+  </div>
+
+  <div style="flex-shrink: 0; padding: 12px 16px 24px; background: #FFFFFF; border-top: 1px solid #E1EAE4">
+    <a href="Main.dc.html" style="min-height: 56px; border-radius: 16px; background: #047857; color: #FFFFFF; display: flex; align-items: center; justify-content: center; text-decoration: none; font-size: 16px; font-weight: 800">Log snack · {{kcal}} kcal</a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { pct: 50 };
+  }
+  renderVals() {
+    const pct = this.state.pct;
+    const set = (v) => this.setState({ pct: Math.max(0, Math.min(100, v)) });
+    const grams = 32 * pct / 100;
+    const sheets = Math.round(pct / 10);
+    let cheer = 'Slide to how much you ate.';
+    if (pct > 0 && pct <= 30) cheer = 'Just a taste. Nice one!';
+    else if (pct > 30 && pct <= 60) cheer = 'Half now, half for later. Smart.';
+    else if (pct > 60 && pct < 100) cheer = 'Most of it. Still counts!';
+    else if (pct === 100) cheer = 'Whole pack. No judgment, it is logged.';
+    const quick = [
+      { v: 30, label: 'A few' },
+      { v: 50, label: 'Half' },
+      { v: 80, label: 'Most' },
+      { v: 100, label: 'All' }
+    ];
+    const pieces = [];
+    for (let i = 0; i < 10; i++) pieces.push({ on: i < sheets, off: i >= sheets });
+    return {
+      pct: pct,
+      onSlide: (e) => set(Number(e.target.value)),
+      pieces: pieces,
+      picks: quick.map((q) => ({ label: q.label, on: q.v === pct, off: q.v !== pct, pick: () => set(q.v) })),
+      kcal: String(Math.round(grams * 5.2)),
+      amountText: sheets + ' of 10 sheets · ' + (Math.round(grams * 10) / 10) + ' g',
+      cheer: cheer,
+      p: String(Math.round(grams * 0.10 * 10) / 10),
+      c: String(Math.round(grams * 0.40 * 10) / 10),
+      f: String(Math.round(grams * 0.36 * 10) / 10)
+    };
+  }
+}
+</script>
+</body>
+</html>

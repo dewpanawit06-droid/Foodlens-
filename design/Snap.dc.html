@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Food Lens – Snap a meal</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Thai:wght@400;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#FFFFFF}a:hover{color:#D1FAE5}
+button{font-family:inherit}
+@keyframes fl-scan{0%{transform:translateY(-120px)}100%{transform:translateY(120px)}}
+.fl-scan{animation:fl-scan 1.8s ease-in-out infinite alternate}
+@keyframes fl-pop{0%{transform:scale(.6);opacity:0}100%{transform:scale(1);opacity:1}}
+.fl-pop{animation:fl-pop .4s cubic-bezier(.2,1.5,.4,1) .5s both}
+@media (prefers-reduced-motion: reduce){.fl-scan,.fl-pop{animation:none}}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #0B1210; font-family: 'Plus Jakarta Sans', 'Noto Sans Thai', system-ui, sans-serif; color: #FFFFFF; display: flex; flex-direction: column; overflow: hidden">
+  <div style="display: flex; justify-content: space-between; align-items: center; padding: 20px 16px 8px">
+    <a href="Main.dc.html" aria-label="Close camera" style="width: 44px; height: 44px; border-radius: 22px; background: rgba(255,255,255,0.12); display: flex; align-items: center; justify-content: center; color: #FFFFFF">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></a>
+    <h1 style="margin: 0; font-size: 17px; font-weight: 700">{{title}}</h1>
+    <button type="button" aria-label="Flash off" style="width: 44px; height: 44px; border-radius: 22px; border: 0; background: rgba(255,255,255,0.12); display: flex; align-items: center; justify-content: center; color: #FFFFFF; cursor: pointer">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></button>
+  </div>
+
+  <div style="flex: 1; position: relative; margin: 8px 12px; border-radius: 24px; background: #2A2620; overflow: hidden; display: flex; align-items: center; justify-content: center">
+    <sc-if value="{{isPlate}}" hint-placeholder-val="{{ true }}">
+      <svg width="300" height="300" viewBox="0 0 300 300" aria-hidden="true" style="position: absolute">
+        <circle cx="150" cy="150" r="128" fill="#F4F1EA"/>
+        <circle cx="150" cy="150" r="104" fill="none" stroke="#E4DED2" stroke-width="2"/>
+        <ellipse cx="112" cy="160" rx="58" ry="46" fill="#FBF9F4" stroke="#E8E1D2" stroke-width="3"/>
+        <path d="M150 100 q30 -14 56 6 q20 22 6 52 q-18 26 -50 14 q-28 -14 -24 -42 q2 -20 12 -30z" fill="#7A4A22"/>
+        <path d="M168 118 q8 -6 14 2 M182 138 q8 -4 12 4 M160 150 q6 -6 12 0" stroke="#3F7D3A" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <circle cx="196" cy="198" r="30" fill="#FFFFFF"/>
+        <circle cx="200" cy="196" r="13" fill="#F5B700"/>
+        <g fill="#6EE7B7" opacity="0.85"><circle cx="70" cy="110" r="2.5"/><circle cx="100" cy="90" r="2.5"/><circle cx="140" cy="80" r="2.5"/><circle cx="190" cy="85" r="2.5"/><circle cx="230" cy="115" r="2.5"/><circle cx="240" cy="160" r="2.5"/><circle cx="225" cy="215" r="2.5"/><circle cx="180" cy="240" r="2.5"/><circle cx="120" cy="235" r="2.5"/><circle cx="75" cy="200" r="2.5"/><circle cx="60" cy="155" r="2.5"/><circle cx="112" cy="150" r="2.5"/><circle cx="185" cy="130" r="2.5"/><circle cx="160" cy="190" r="2.5"/></g>
+      </svg>
+      <div class="fl-scan" aria-hidden="true" style="position: absolute; left: 30px; right: 30px; height: 3px; border-radius: 2px; background: #6EE7B7; box-shadow: 0 0 18px 4px rgba(110,231,183,0.55)"></div>
+      <div class="fl-pop" role="status" style="position: absolute; top: 14px; left: 50%; margin-left: -118px; width: 236px; box-sizing: border-box; background: #D1FAE5; color: #052E22; padding: 8px 12px; border-radius: 999px; font-size: 13px; font-weight: 800; display: flex; align-items: center; justify-content: center; gap: 6px">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Plate measured · 25.6 cm</div>
+      <div style="position: absolute; bottom: 14px; left: 14px; right: 14px; background: rgba(11,18,16,0.82); padding: 10px 12px; border-radius: 14px; display: flex; align-items: center; gap: 10px">
+        <span style="font-size: 11px; font-weight: 800; color: #052E22; background: #6EE7B7; padding: 4px 8px; border-radius: 6px">3D DEPTH</span>
+        <span style="flex: 1; font-size: 12px; line-height: 1.4; color: #E2E8F0">{{depthNote}}</span>
+      </div>
+    </sc-if>
+    <sc-if value="{{isPack}}" hint-placeholder-val="{{ false }}">
+      <svg width="210" height="270" viewBox="0 0 210 270" aria-hidden="true" style="position: absolute">
+        <path d="M30 20 l10 -8 l10 8 l10 -8 l10 8 l10 -8 l10 8 l10 -8 l10 8 l10 -8 l10 8 l10 -8 l10 8 l10 -8 l10 8 l10 -8 l10 8 V250 l-10 8 l-10 -8 l-10 8 l-10 -8 l-10 8 l-10 -8 l-10 8 l-10 -8 l-10 8 l-10 -8 l-10 8 l-10 -8 l-10 8 l-10 -8 l-10 8 l-10 -8 Z" fill="#1F6F4A"/>
+        <rect x="48" y="60" width="114" height="60" rx="10" fill="#FFFFFF"/>
+        <text x="105" y="88" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="17" fill="#1F6F4A">SEAWEED</text>
+        <text x="105" y="108" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="11" fill="#1F6F4A">CRISPY SNACK · 32 g</text>
+        <rect x="56" y="150" width="98" height="72" rx="6" fill="#FFFFFF" opacity="0.92"/>
+        <g fill="#94A3B8"><rect x="64" y="160" width="60" height="5"/><rect x="64" y="172" width="82" height="4"/><rect x="64" y="182" width="74" height="4"/><rect x="64" y="192" width="82" height="4"/><rect x="64" y="202" width="66" height="4"/></g>
+      </svg>
+      <div aria-hidden="true" style="position: absolute; width: 250px; height: 300px; border: 3px solid #6EE7B7; border-radius: 18px; opacity: 0.9"></div>
+      <div style="position: absolute; bottom: 14px; left: 14px; right: 14px; background: rgba(11,18,16,0.82); padding: 10px 12px; border-radius: 14px; font-size: 12px; line-height: 1.4; color: #E2E8F0">Snap the nutrition label or the front of the pack. We read the label and work out what you ate.</div>
+    </sc-if>
+    <sc-if value="{{isCode}}" hint-placeholder-val="{{ false }}">
+      <svg width="240" height="130" viewBox="0 0 240 130" aria-hidden="true" style="position: absolute">
+        <rect width="240" height="130" rx="12" fill="#FFFFFF"/>
+        <g fill="#0F172A"><rect x="24" y="18" width="4" height="80"/><rect x="32" y="18" width="2" height="80"/><rect x="38" y="18" width="6" height="80"/><rect x="48" y="18" width="2" height="80"/><rect x="54" y="18" width="4" height="80"/><rect x="62" y="18" width="2" height="80"/><rect x="68" y="18" width="6" height="80"/><rect x="78" y="18" width="4" height="80"/><rect x="86" y="18" width="2" height="80"/><rect x="92" y="18" width="6" height="80"/><rect x="102" y="18" width="2" height="80"/><rect x="108" y="18" width="4" height="80"/><rect x="116" y="18" width="6" height="80"/><rect x="126" y="18" width="2" height="80"/><rect x="132" y="18" width="4" height="80"/><rect x="140" y="18" width="2" height="80"/><rect x="146" y="18" width="6" height="80"/><rect x="156" y="18" width="4" height="80"/><rect x="164" y="18" width="2" height="80"/><rect x="170" y="18" width="6" height="80"/><rect x="180" y="18" width="2" height="80"/><rect x="186" y="18" width="4" height="80"/><rect x="194" y="18" width="6" height="80"/><rect x="204" y="18" width="2" height="80"/><rect x="210" y="18" width="4" height="80"/></g>
+        <text x="120" y="118" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="12" fill="#0F172A">8 850000 000000</text>
+      </svg>
+      <div class="fl-scan" aria-hidden="true" style="position: absolute; left: 60px; right: 60px; height: 3px; border-radius: 2px; background: #F87171; box-shadow: 0 0 14px 3px rgba(248,113,113,0.6)"></div>
+      <div style="position: absolute; bottom: 14px; left: 14px; right: 14px; background: rgba(11,18,16,0.82); padding: 10px 12px; border-radius: 14px; font-size: 12px; line-height: 1.4; color: #E2E8F0">Point at the barcode. Nutrition comes from Open Food Facts, a free worldwide product database.</div>
+    </sc-if>
+  </div>
+
+  <div role="radiogroup" aria-label="What are you snapping?" style="margin: 6px 16px 0; padding: 4px; border-radius: 999px; background: rgba(255,255,255,0.1); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px">
+    <sc-for list="{{modes}}" as="m" hint-placeholder-count="4">
+      <sc-if value="{{m.on}}" hint-placeholder-val="{{ false }}">
+        <button type="button" role="radio" aria-checked="true" onClick="{{m.pick}}" style="min-height: 44px; border: 0; border-radius: 999px; background: #6EE7B7; color: #052E22; font-size: 13px; font-weight: 800; cursor: pointer">{{m.label}}</button>
+      </sc-if>
+      <sc-if value="{{m.off}}" hint-placeholder-val="{{ true }}">
+        <button type="button" role="radio" aria-checked="false" onClick="{{m.pick}}" style="min-height: 44px; border: 0; border-radius: 999px; background: transparent; color: #E2E8F0; font-size: 13px; font-weight: 700; cursor: pointer">{{m.label}}</button>
+      </sc-if>
+    </sc-for>
+  </div>
+
+  <div style="height: 128px; flex-shrink: 0; display: flex; align-items: center; justify-content: space-around; padding: 0 24px 8px">
+    <button type="button" style="width: 64px; min-height: 56px; border: 0; background: none; color: #E2E8F0; display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11px; font-weight: 600; cursor: pointer">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>Gallery</button>
+    <sc-if value="{{isMeal}}" hint-placeholder-val="{{ true }}">
+      <a href="Result.dc.html" aria-label="Take photo" style="width: 80px; height: 80px; box-sizing: border-box; border-radius: 40px; border: 4px solid #FFFFFF; display: flex; align-items: center; justify-content: center">
+        <span style="width: 62px; height: 62px; border-radius: 31px; background: #FFFFFF; display: block"></span></a>
+    </sc-if>
+    <sc-if value="{{isBuffet}}" hint-placeholder-val="{{ false }}">
+      <a href="Buffet.dc.html" aria-label="Take photo of this round" style="width: 80px; height: 80px; box-sizing: border-box; border-radius: 40px; border: 4px solid #F97316; display: flex; align-items: center; justify-content: center">
+        <span style="width: 62px; height: 62px; border-radius: 31px; background: #F97316; display: block"></span></a>
+    </sc-if>
+    <sc-if value="{{notPlate}}" hint-placeholder-val="{{ false }}">
+      <a href="Snack.dc.html" aria-label="Take photo" style="width: 80px; height: 80px; box-sizing: border-box; border-radius: 40px; border: 4px solid #6EE7B7; display: flex; align-items: center; justify-content: center">
+        <span style="width: 62px; height: 62px; border-radius: 31px; background: #6EE7B7; display: block"></span></a>
+    </sc-if>
+    <button type="button" style="width: 64px; min-height: 56px; border: 0; background: none; color: #E2E8F0; display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11px; font-weight: 600; cursor: pointer">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/></svg>Pick plate</button>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { mode: 'meal' };
+  }
+  renderVals() {
+    const list = [
+      { id: 'meal', label: 'Meal', title: 'Snap your meal' },
+      { id: 'buffet', label: 'Buffet', title: 'Buffet · round 4' },
+      { id: 'pack', label: 'Snack', title: 'Snap the pack' },
+      { id: 'code', label: 'Barcode', title: 'Scan a barcode' }
+    ];
+    const mode = this.state.mode;
+    const cur = list.find((x) => x.id === mode) || list[0];
+    return {
+      title: cur.title,
+      isPlate: mode === 'meal' || mode === 'buffet',
+      notPlate: mode !== 'meal' && mode !== 'buffet',
+      isMeal: mode === 'meal',
+      isBuffet: mode === 'buffet',
+      depthNote: mode === 'buffet' ? 'Snap each plate before you eat. Leftovers? Snap again after and we take them off.' : 'Food height scanned too. No phone depth sensor? We use your saved plates.',
+      isPack: mode === 'pack',
+      isCode: mode === 'code',
+      modes: list.map((m) => {
+        const on = m.id === mode;
+        return { label: m.label, on: on, off: !on, pick: () => this.setState({ mode: m.id }) };
+      })
+    };
+  }
+}
+</script>
+</body>
+</html>

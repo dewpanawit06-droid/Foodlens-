@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Food Lens – Get it nearby</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Thai:wght@400;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#047857}a:hover{color:#065f46}
+button{font-family:inherit}
+@keyframes fl-in{0%{transform:translateY(8px);opacity:0}100%{transform:none;opacity:1}}
+.fl-in{animation:fl-in .3s cubic-bezier(.2,1.5,.4,1) both}
+@media (prefers-reduced-motion: reduce){.fl-in{animation:none}}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F3F7F4; font-family: 'Plus Jakarta Sans', 'Noto Sans Thai', system-ui, sans-serif; color: #0F172A; display: flex; flex-direction: column; overflow: hidden">
+  <div style="flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; padding: 16px 16px 20px">
+    <div style="display: flex; align-items: center; gap: 8px">
+      <a href="Tomorrow.dc.html" aria-label="Back to tomorrow's plan" style="width: 44px; height: 44px; border-radius: 22px; background: #FFFFFF; border: 1px solid #D9E5DE; display: flex; align-items: center; justify-content: center; color: #0F172A">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></a>
+      <h1 style="margin: 0; font-size: 18px; font-weight: 800">Get it nearby</h1>
+    </div>
+
+    <section aria-label="Planned dish" style="background: #FFFFFF; border-radius: 18px; padding: 12px; display: flex; align-items: center; gap: 12px">
+      <div aria-hidden="true" style="width: 56px; height: 56px; flex-shrink: 0; border-radius: 14px; background: #E9F5EE; display: flex; align-items: center; justify-content: center">
+        <svg width="40" height="40" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#FFFFFF" stroke="#CFDCD4"/><ellipse cx="15" cy="21" rx="8" ry="6" fill="#F7F3EA" stroke="#E2D9C6"/><rect x="21" y="12" width="11" height="14" rx="3" fill="#F2D7A6" stroke="#D9B77A"/><path d="M8 29 q3 -2 6 0" stroke="#3F7D3A" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+      </div>
+      <div style="flex: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0">
+        <span style="font-size: 12px; font-weight: 700; color: #047857">TOMORROW · LUNCH 12:00</span>
+        <span style="font-size: 17px; font-weight: 800">Khao man gai <span style="font-size: 14px; font-weight: 600; color: #475569">ข้าวมันไก่</span></span>
+        <span style="font-size: 12px; font-weight: 600; color: #475569">Planned: 600 kcal · P 35 · C 70 · F 20</span>
+      </div>
+    </section>
+
+    <div role="radiogroup" aria-label="Sort places" style="display: flex; gap: 8px">
+      <sc-for list="{{sorts}}" as="s" hint-placeholder-count="2">
+        <sc-if value="{{s.on}}" hint-placeholder-val="{{ false }}">
+          <button type="button" role="radio" aria-checked="true" onClick="{{s.pick}}" style="min-height: 44px; padding: 0 16px; border-radius: 999px; border: 2px solid #047857; background: #047857; color: #FFFFFF; font-size: 13px; font-weight: 800; cursor: pointer">{{s.label}}</button>
+        </sc-if>
+        <sc-if value="{{s.off}}" hint-placeholder-val="{{ true }}">
+          <button type="button" role="radio" aria-checked="false" onClick="{{s.pick}}" style="min-height: 44px; padding: 0 16px; border-radius: 999px; border: 2px solid #D9E5DE; background: #FFFFFF; color: #0F172A; font-size: 13px; font-weight: 700; cursor: pointer">{{s.label}}</button>
+        </sc-if>
+      </sc-for>
+    </div>
+
+    <section aria-label="Places nearby" style="display: flex; flex-direction: column; gap: 10px">
+      <sc-for list="{{places}}" as="pl" hint-placeholder-count="3">
+        <article class="fl-in" style="background: #FFFFFF; border-radius: 18px; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px">
+          <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px">
+            <div style="display: flex; flex-direction: column; gap: 2px; min-width: 0">
+              <h2 style="margin: 0; font-size: 15px; font-weight: 800">{{pl.name}}</h2>
+              <span style="font-size: 12px; color: #475569">{{pl.distance}} · {{pl.open}}</span>
+            </div>
+            <span style="font-size: 18px; font-weight: 800; flex-shrink: 0">{{pl.price}}</span>
+          </div>
+          <sc-if value="{{pl.hasNote}}" hint-placeholder-val="{{ false }}">
+            <span style="align-self: flex-start; font-size: 11px; font-weight: 800; color: #9A3412; background: #FFEDD5; padding: 3px 8px; border-radius: 6px">{{pl.note}}</span>
+          </sc-if>
+          <sc-if value="{{pl.noNote}}" hint-placeholder-val="{{ true }}">
+            <span style="align-self: flex-start; font-size: 11px; font-weight: 800; color: #065F46; background: #D1FAE5; padding: 3px 8px; border-radius: 6px">Matches your plan · ~600 kcal</span>
+          </sc-if>
+          <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+            <button type="button" style="min-height: 44px; border-radius: 12px; border: 2px solid #D9E5DE; background: #FFFFFF; color: #0F172A; font-size: 13px; font-weight: 800; display: flex; align-items: center; justify-content: center; gap: 6px; cursor: pointer">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 19-9-9 19-2-8z"/></svg>Directions</button>
+            <button type="button" style="min-height: 44px; border-radius: 12px; border: 0; background: #047857; color: #FFFFFF; font-size: 13px; font-weight: 800; display: flex; align-items: center; justify-content: center; gap: 6px; cursor: pointer">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17a2 2 0 1 0 4 0 2 2 0 1 0-4 0M15 17a2 2 0 1 0 4 0 2 2 0 1 0-4 0M9 17h6M3 6h10v11M13 9h4l3 4v4h-1"/></svg>Order delivery</button>
+          </div>
+        </article>
+      </sc-for>
+    </section>
+
+    <p style="margin: 0; font-size: 11px; line-height: 1.5; color: #475569">Directions opens your maps app. Order delivery opens your delivery app with this dish searched, and you pay there. When it arrives, snap it and Food Lens logs it.</p>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { sort: 'near' };
+  }
+  renderVals() {
+    const list = [
+      { name: 'Chicken rice stall, Soi 5 market', m: 400, walk: 5, open: 'Open until 14:00', price: 60 },
+      { name: 'Food court, mall 2nd floor', m: 800, walk: 10, open: 'Open until 21:00', price: 55 },
+      { name: 'Chicken rice shop, main road', m: 1300, walk: 16, open: 'Open until 20:00', price: 70, note: 'Big portions here · ~720 kcal' }
+    ];
+    const sort = this.state.sort;
+    const sorted = list.slice().sort((a, b) => sort === 'cheap' ? a.price - b.price : a.m - b.m);
+    const fmt = (m) => m >= 1000 ? (m / 1000).toFixed(1) + ' km' : m + ' m';
+    return {
+      places: sorted.map((p) => ({
+        name: p.name,
+        distance: fmt(p.m) + ' · ' + p.walk + ' min walk',
+        open: p.open,
+        price: '฿' + p.price,
+        note: p.note || '',
+        hasNote: !!p.note,
+        noNote: !p.note
+      })),
+      sorts: [['near', 'Nearest'], ['cheap', 'Cheapest']].map(([id, label]) => ({ label, on: sort === id, off: sort !== id, pick: () => this.setState({ sort: id }) }))
+    };
+  }
+}
+</script>
+</body>
+</html>

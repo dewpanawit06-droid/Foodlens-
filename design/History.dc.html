@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Food Lens – History</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Thai:wght@400;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#047857}a:hover{color:#065f46}
+button{font-family:inherit}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F3F7F4; font-family: 'Plus Jakarta Sans', 'Noto Sans Thai', system-ui, sans-serif; color: #0F172A; display: flex; flex-direction: column; overflow: hidden">
+  <div style="flex: 1; display: flex; flex-direction: column; gap: 14px; padding: 24px 20px 12px; min-height: 0">
+    <div style="display: flex; flex-direction: column; gap: 2px">
+      <span style="font-size: 13px; font-weight: 600; color: #475569">Last 7 days</span>
+      <h1 style="margin: 0; font-size: 28px; font-weight: 800; letter-spacing: -0.02em">History</h1>
+    </div>
+
+    <section aria-label="Week chart" style="background: #FFFFFF; border-radius: 20px; padding: 16px 18px; display: flex; flex-direction: column; gap: 12px">
+      <div style="display: flex; justify-content: space-between; align-items: baseline">
+        <span style="font-size: 13px; font-weight: 700">Calories per day</span>
+        <span style="font-size: 12px; font-weight: 600; color: #475569">Avg 1,912 · target 2,000</span>
+      </div>
+      <div style="position: relative; height: 120px; display: flex; align-items: flex-end; justify-content: space-between; gap: 8px">
+        <div aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 96px; border-top: 2px dashed #9DB8A8"></div>
+        <sc-for list="{{days}}" as="d" hint-placeholder-count="7">
+          <button type="button" onClick="{{d.pick}}" aria-label="{{d.aria}}" style="flex: 1; height: 120px; border: 0; background: none; padding: 0; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; cursor: pointer">
+            <div style="width: 100%; max-width: 30px; height: {{d.h}}; border-radius: 8px 8px 4px 4px; background: {{d.color}}"></div>
+          </button>
+        </sc-for>
+      </div>
+      <div style="display: flex; justify-content: space-between; gap: 8px">
+        <sc-for list="{{days}}" as="d" hint-placeholder-count="7">
+          <span style="flex: 1; text-align: center; font-size: 12px; font-weight: {{d.weight}}; color: {{d.labelColor}}">{{d.label}}</span>
+        </sc-for>
+      </div>
+    </section>
+
+    <div style="display: flex; justify-content: space-between; align-items: baseline">
+      <h2 style="margin: 0; font-size: 17px; font-weight: 800">{{dayTitle}}</h2>
+      <span style="font-size: 13px; font-weight: 700; color: #475569">{{dayKcal}} kcal</span>
+    </div>
+
+    <section aria-label="To review" style="background: #FFFBEB; border: 1px solid #FCD34D; border-radius: 16px; padding: 10px 12px; display: flex; align-items: center; gap: 12px">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#B45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+      <div style="flex: 1; display: flex; flex-direction: column; gap: 2px">
+        <span style="font-size: 14px; font-weight: 700">1 photo to review</span>
+        <span style="font-size: 12px; color: #78350F">Dinner · snapped offline at 19:05</span>
+      </div>
+      <a href="Result.dc.html" style="min-height: 44px; padding: 0 14px; border-radius: 12px; background: #FFFFFF; border: 1px solid #FCD34D; color: #78350F; font-size: 13px; font-weight: 800; text-decoration: none; display: flex; align-items: center">Review</a>
+    </section>
+
+    <section aria-label="Meals" style="display: flex; flex-direction: column; gap: 8px">
+      <sc-for list="{{meals}}" as="m" hint-placeholder-count="3">
+        <a href="Edit.dc.html" style="background: #FFFFFF; border-radius: 16px; padding: 10px 12px; display: flex; align-items: center; gap: 12px; text-decoration: none; color: #0F172A">
+          <div aria-hidden="true" style="width: 44px; height: 44px; border-radius: 12px; background: {{m.tint}}; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 800; color: #334155">{{m.tag}}</div>
+          <div style="flex: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0">
+            <span style="font-size: 14px; font-weight: 700">{{m.name}}</span>
+            <span style="font-size: 12px; color: #475569">{{m.meta}}</span>
+          </div>
+          <span style="font-size: 14px; font-weight: 700">{{m.kcal}}</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#64748B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+        </a>
+      </sc-for>
+    </section>
+  </div>
+
+  <nav aria-label="Main" style="height: 84px; flex-shrink: 0; background: #FFFFFF; border-top: 1px solid #E1EAE4; display: flex; align-items: center; justify-content: space-around; padding: 0 8px 8px">
+    <a href="Main.dc.html" style="width: 64px; min-height: 48px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; text-decoration: none; color: #475569; font-size: 11px; font-weight: 600">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Today</a>
+    <a href="Tomorrow.dc.html" style="width: 64px; min-height: 48px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; text-decoration: none; color: #475569; font-size: 11px; font-weight: 600">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Tomorrow</a>
+    <a href="Snap.dc.html" aria-label="Snap a meal" style="width: 64px; height: 64px; margin-top: -30px; border-radius: 32px; background: #047857; color: #FFFFFF; display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 16px rgba(4,120,87,0.35); border: 4px solid #F3F7F4">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"/><circle cx="12" cy="13" r="3.5"/></svg></a>
+    <a href="Plates.dc.html" style="width: 64px; min-height: 48px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; text-decoration: none; color: #475569; font-size: 11px; font-weight: 600">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/></svg>Plates</a>
+    <a href="History.dc.html" aria-current="page" style="width: 64px; min-height: 48px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; text-decoration: none; color: #047857; font-size: 11px; font-weight: 700">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15v3M12 10v8M17 6v12"/></svg>History</a>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { sel: 6 };
+  }
+  renderVals() {
+    const data = [
+      { label: 'T', name: 'Tuesday, 1 Dec', k: 1840 },
+      { label: 'W', name: 'Wednesday, 2 Dec', k: 2120 },
+      { label: 'T', name: 'Thursday, 3 Dec', k: 1760 },
+      { label: 'F', name: 'Friday, 4 Dec', k: 2310 },
+      { label: 'S', name: 'Saturday, 5 Dec', k: 1980 },
+      { label: 'S', name: 'Sunday, 6 Dec', k: 1900 },
+      { label: 'M', name: 'Today', k: 1273 }
+    ];
+    const sel = this.state.sel;
+    const days = data.map((d, i) => ({
+      label: d.label,
+      aria: d.name + ', ' + d.k.toLocaleString('en-US') + ' kcal',
+      h: Math.round(Math.min(d.k, 2500) / 2500 * 120) + 'px',
+      color: i === sel ? '#047857' : (d.k > 2000 ? '#F59E0B' : '#A7D7BF'),
+      weight: i === sel ? '800' : '600',
+      labelColor: i === sel ? '#0F172A' : '#475569',
+      pick: () => this.setState({ sel: i })
+    }));
+    const meals = [
+      { tag: 'JPN', tint: '#FDF2E4', name: 'Salmon onigiri + latte', meta: 'Breakfast · 7:40', kcal: '380' },
+      { tag: 'THA', tint: '#E9F5EE', name: 'Pad kra pao gai + egg', meta: 'Lunch · 12:15', kcal: '643' },
+      { tag: 'SNK', tint: '#EEF2FB', name: 'Greek yogurt + berries', meta: 'Snack · 15:30', kcal: '250' }
+    ];
+    return {
+      days,
+      dayTitle: data[sel].name,
+      dayKcal: data[sel].k.toLocaleString('en-US'),
+      meals
+    };
+  }
+}
+</script>
+</body>
+</html>

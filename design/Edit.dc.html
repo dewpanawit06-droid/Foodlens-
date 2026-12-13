@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Food Lens – Edit meal</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Thai:wght@400;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#047857}a:hover{color:#065f46}
+button,input,select{font-family:inherit}
+button:focus-visible,select:focus-visible{outline:3px solid #047857;outline-offset:2px}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F3F7F4; font-family: 'Plus Jakarta Sans', 'Noto Sans Thai', system-ui, sans-serif; color: #0F172A; display: flex; flex-direction: column; overflow: hidden">
+  <div style="display: flex; align-items: center; gap: 8px; padding: 16px 12px 8px">
+    <a href="History.dc.html" aria-label="Back" style="width: 44px; height: 44px; border-radius: 22px; display: flex; align-items: center; justify-content: center; color: #0F172A">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></a>
+    <h1 style="margin: 0; font-size: 20px; font-weight: 800; flex: 1">Edit meal</h1>
+    <span style="font-size: 12px; font-weight: 700; color: #047857; padding: 6px 10px; border-radius: 999px; background: #DCFCE7">Logged 12:15</span>
+  </div>
+
+  <div style="flex: 1; display: flex; flex-direction: column; gap: 12px; padding: 4px 20px 12px; min-height: 0">
+    <section style="background: #FFFFFF; border-radius: 20px; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px">
+      <div style="display: flex; flex-direction: column; gap: 2px">
+        <span style="font-size: 12px; font-weight: 700; color: #475569">THAI</span>
+        <span style="font-size: 18px; font-weight: 800">Pad kra pao gai + egg</span>
+        <span lang="th" style="font-size: 14px; color: #475569">ผัดกะเพราไก่ไข่ดาว</span>
+      </div>
+      <div style="display: flex; gap: 8px">
+        <sc-for list="{{slots}}" as="s" hint-placeholder-count="4">
+          <button type="button" onClick="{{s.pick}}" aria-pressed="{{s.pressed}}" style="flex: 1; min-height: 44px; border-radius: 12px; border: 1px solid {{s.border}}; background: {{s.bg}}; color: {{s.fg}}; font-size: 13px; font-weight: 700; cursor: pointer">{{s.label}}</button>
+        </sc-for>
+      </div>
+    </section>
+
+    <section aria-label="Items" style="background: #FFFFFF; border-radius: 20px; padding: 6px 16px; display: flex; flex-direction: column">
+      <sc-for list="{{items}}" as="it" hint-placeholder-count="4">
+        <div style="display: flex; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid #EEF3F0">
+          <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+            <span style="font-size: 14px; font-weight: 700">{{it.name}}</span>
+            <span style="font-size: 12px; color: #475569">{{it.kcal}} kcal</span>
+          </div>
+          <button type="button" onClick="{{it.dec}}" aria-label="Less" style="width: 44px; height: 44px; border-radius: 12px; border: 1px solid #D9E5DE; background: #FFFFFF; font-size: 20px; font-weight: 700; cursor: pointer; color: #0F172A">−</button>
+          <span style="width: 54px; text-align: center; font-size: 14px; font-weight: 700">{{it.grams}}</span>
+          <button type="button" onClick="{{it.inc}}" aria-label="More" style="width: 44px; height: 44px; border-radius: 12px; border: 1px solid #D9E5DE; background: #FFFFFF; font-size: 20px; font-weight: 700; cursor: pointer; color: #0F172A">+</button>
+          <button type="button" onClick="{{it.remove}}" aria-label="Remove item" style="width: 44px; height: 44px; border-radius: 12px; border: 0; background: none; cursor: pointer; color: #B91C1C; display: flex; align-items: center; justify-content: center">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>
+          </button>
+        </div>
+      </sc-for>
+      <button type="button" style="min-height: 48px; border: 0; background: none; color: #047857; font-size: 14px; font-weight: 800; text-align: left; cursor: pointer">+ Add an item</button>
+    </section>
+
+    <section aria-label="Totals" style="background: #FFFFFF; border-radius: 20px; padding: 14px 16px; display: flex; align-items: center; gap: 14px">
+      <div style="display: flex; flex-direction: column">
+        <span style="font-size: 26px; font-weight: 800">{{kcal}}</span>
+        <span style="font-size: 12px; font-weight: 600; color: #475569">kcal</span>
+      </div>
+      <div style="flex: 1; display: flex; justify-content: space-around; text-align: center">
+        <div style="display: flex; flex-direction: column"><span style="font-size: 15px; font-weight: 800; color: #1D4ED8">{{p}} g</span><span style="font-size: 12px; color: #475569">Protein</span></div>
+        <div style="display: flex; flex-direction: column"><span style="font-size: 15px; font-weight: 800; color: #B45309">{{c}} g</span><span style="font-size: 12px; color: #475569">Carbs</span></div>
+        <div style="display: flex; flex-direction: column"><span style="font-size: 15px; font-weight: 800; color: #7C3AED">{{f}} g</span><span style="font-size: 12px; color: #475569">Fat</span></div>
+      </div>
+    </section>
+  </div>
+
+  <div style="padding: 8px 20px 24px; display: flex; flex-direction: column; gap: 8px">
+    <a href="History.dc.html" style="min-height: 52px; border-radius: 16px; background: #047857; color: #FFFFFF; font-size: 16px; font-weight: 800; display: flex; align-items: center; justify-content: center; text-decoration: none">Save changes · {{kcal}} kcal</a>
+    <button type="button" style="min-height: 48px; border-radius: 16px; border: 1px solid #FCA5A5; background: #FFFFFF; color: #B91C1C; font-size: 15px; font-weight: 700; cursor: pointer">Delete this meal</button>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { slot: 'lunch', g: { chicken: 150, oil: 10, rice: 200, egg: 50 }, gone: {} };
+  }
+  renderVals() {
+    const foods = [
+      { id: 'chicken', name: 'Basil chicken stir-fry', step: 25, kcal: 1.333, p: 0.16, c: 0.04, f: 0.06 },
+      { id: 'oil', name: 'Cooking oil (hidden, est.)', step: 5, kcal: 8.8, p: 0, c: 0, f: 1.0 },
+      { id: 'rice', name: 'Jasmine rice', step: 25, kcal: 1.3, p: 0.025, c: 0.285, f: 0 },
+      { id: 'egg', name: 'Fried egg (khai dao)', step: 50, kcal: 1.9, p: 0.12, c: 0, f: 0.14 }
+    ];
+    const st = this.state;
+    const set = (id, v) => this.setState({ g: { ...st.g, [id]: Math.max(0, v) } });
+    let K = 0, P = 0, C = 0, F = 0;
+    const items = foods.filter((x) => !st.gone[x.id]).map((x) => {
+      const w = st.g[x.id];
+      K += w * x.kcal; P += w * x.p; C += w * x.c; F += w * x.f;
+      return {
+        name: x.name,
+        grams: w + ' g',
+        kcal: String(Math.round(w * x.kcal)),
+        dec: () => set(x.id, w - x.step),
+        inc: () => set(x.id, w + x.step),
+        remove: () => this.setState({ gone: { ...st.gone, [x.id]: true } })
+      };
+    });
+    const slots = [['breakfast', 'Breakfast'], ['lunch', 'Lunch'], ['dinner', 'Dinner'], ['snack', 'Snack']].map(([id, label]) => {
+      const on = st.slot === id;
+      return { label, pressed: on ? 'true' : 'false', bg: on ? '#047857' : '#FFFFFF', fg: on ? '#FFFFFF' : '#0F172A', border: on ? '#047857' : '#D9E5DE', pick: () => this.setState({ slot: id }) };
+    });
+    return { items, slots, kcal: String(Math.round(K)), p: String(Math.round(P)), c: String(Math.round(C)), f: String(Math.round(F)) };
+  }
+}
+</script>
+</body>
+</html>

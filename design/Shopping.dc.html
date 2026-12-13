@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Food Lens – Shopping list</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Thai:wght@400;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#047857}a:hover{color:#065f46}
+button{font-family:inherit}
+button:focus-visible{outline:3px solid #047857;outline-offset:2px}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F3F7F4; font-family: 'Plus Jakarta Sans', 'Noto Sans Thai', system-ui, sans-serif; color: #0F172A; display: flex; flex-direction: column; overflow: hidden">
+  <div style="display: flex; align-items: center; gap: 8px; padding: 16px 12px 8px">
+    <a href="MyMenu.dc.html" aria-label="Back" style="width: 44px; height: 44px; border-radius: 22px; display: flex; align-items: center; justify-content: center; color: #0F172A">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></a>
+    <div style="display: flex; flex-direction: column; flex: 1">
+      <h1 style="margin: 0; font-size: 20px; font-weight: 800">Shopping list</h1>
+      <span style="font-size: 12px; font-weight: 600; color: #475569">For tomorrow's cook-at-home meals</span>
+    </div>
+  </div>
+
+  <div style="flex: 1; display: flex; flex-direction: column; gap: 12px; padding: 4px 20px 12px; min-height: 0">
+    <div style="background: #FFFFFF; border-radius: 16px; padding: 12px 14px; display: flex; justify-content: space-between; align-items: center">
+      <span style="font-size: 14px; font-weight: 700">{{left}} to buy</span>
+      <span style="font-size: 14px; font-weight: 700; color: #475569">about ฿{{cost}}</span>
+    </div>
+    <sc-for list="{{groups}}" as="g" hint-placeholder-count="3">
+      <section style="background: #FFFFFF; border-radius: 20px; padding: 6px 14px; display: flex; flex-direction: column">
+        <h2 style="margin: 8px 0 2px; font-size: 13px; font-weight: 800; color: #475569; letter-spacing: 0.04em">{{g.title}}</h2>
+        <sc-for list="{{g.items}}" as="it" hint-placeholder-count="2">
+          <button type="button" role="checkbox" aria-checked="{{it.checked}}" onClick="{{it.flip}}" style="min-height: 52px; display: flex; align-items: center; gap: 12px; border: 0; border-bottom: 1px solid #EEF3F0; background: none; padding: 0; text-align: left; cursor: pointer; color: #0F172A">
+            <span aria-hidden="true" style="width: 24px; height: 24px; border-radius: 8px; border: 2px solid {{it.box}}; background: {{it.fill}}; display: flex; align-items: center; justify-content: center; color: #FFFFFF; font-size: 14px; font-weight: 800">{{it.tick}}</span>
+            <span style="flex: 1; display: flex; flex-direction: column">
+              <span style="font-size: 14px; font-weight: 700; color: {{it.fg}}; text-decoration: {{it.strike}}">{{it.name}}</span>
+              <span style="font-size: 12px; color: #475569">{{it.qty}} · for {{it.dish}}</span>
+            </span>
+          </button>
+        </sc-for>
+      </section>
+    </sc-for>
+  </div>
+  <div style="padding: 8px 20px 24px">
+    <button type="button" style="width: 100%; min-height: 52px; border-radius: 16px; border: 0; background: #047857; color: #FFFFFF; font-size: 16px; font-weight: 800; cursor: pointer">Share list</button>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { done: { rice: true } };
+  }
+  renderVals() {
+    const done = this.state.done;
+    const data = [
+      { title: 'MEAT & EGGS', items: [
+        { id: 'chicken', name: 'Chicken breast', qty: '400 g', dish: 'Basil chicken rice', price: 70 },
+        { id: 'eggs', name: 'Eggs', qty: '4', dish: 'Eggs on toast', price: 20 }
+      ] },
+      { title: 'PRODUCE', items: [
+        { id: 'basil', name: 'Holy basil', qty: '1 bunch', dish: 'Basil chicken rice', price: 10 },
+        { id: 'chili', name: 'Bird’s eye chili + garlic', qty: 'a handful', dish: 'Basil chicken rice', price: 15 }
+      ] },
+      { title: 'PANTRY', items: [
+        { id: 'rice', name: 'Jasmine rice', qty: '1 kg', dish: 'Basil chicken rice', price: 45 },
+        { id: 'bread', name: 'Wholegrain bread', qty: '1 loaf', dish: 'Eggs on toast', price: 40 }
+      ] }
+    ];
+    let left = 0, cost = 0;
+    const groups = data.map((g) => ({
+      title: g.title,
+      items: g.items.map((it) => {
+        const on = !!done[it.id];
+        if (!on) { left++; cost += it.price; }
+        return {
+          name: it.name, qty: it.qty, dish: it.dish,
+          checked: on ? 'true' : 'false',
+          box: on ? '#047857' : '#94A3B8', fill: on ? '#047857' : '#FFFFFF', tick: on ? '✓' : '',
+          fg: on ? '#64748B' : '#0F172A', strike: on ? 'line-through' : 'none',
+          flip: () => this.setState({ done: { ...done, [it.id]: !on } })
+        };
+      })
+    }));
+    return { groups, left: left + (left === 1 ? ' item' : ' items'), cost: String(cost) };
+  }
+}
+</script>
+</body>
+</html>

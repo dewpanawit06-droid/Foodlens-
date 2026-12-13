@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Food Lens – Streak and food passport</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Thai:wght@400;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#047857}a:hover{color:#065f46}
+button{font-family:inherit}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F3F7F4; font-family: 'Plus Jakarta Sans', 'Noto Sans Thai', system-ui, sans-serif; color: #0F172A; display: flex; flex-direction: column; overflow: hidden">
+  <div style="display: flex; align-items: center; gap: 8px; padding: 16px 12px 8px">
+    <a href="Main.dc.html" aria-label="Back" style="width: 44px; height: 44px; border-radius: 22px; display: flex; align-items: center; justify-content: center; color: #0F172A">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></a>
+    <h1 style="margin: 0; font-size: 20px; font-weight: 800">Streak &amp; passport</h1>
+  </div>
+
+  <div style="flex: 1; display: flex; flex-direction: column; gap: 14px; padding: 4px 20px 20px; min-height: 0">
+    <section aria-label="Streak" style="background: #FFFFFF; border-radius: 20px; padding: 18px; display: flex; flex-direction: column; gap: 14px">
+      <div style="display: flex; align-items: center; gap: 14px">
+        <div aria-hidden="true" style="width: 64px; height: 64px; border-radius: 20px; background: #FFEDD5; display: flex; align-items: center; justify-content: center">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="#F97316" stroke="#C2410C" stroke-width="1.5" stroke-linejoin="round"><path d="M12 2s5 5 5 10a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-3 1-6 1-8.5z"/></svg>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 2px">
+          <span style="font-size: 30px; font-weight: 800; letter-spacing: -0.02em">6 days</span>
+          <span style="font-size: 13px; font-weight: 600; color: #475569">Best ever: 14 days</span>
+        </div>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px">
+        <sc-for list="{{cal}}" as="d" hint-placeholder-count="28">
+          <div aria-label="{{d.aria}}" role="img" style="aspect-ratio: 1; border-radius: 8px; background: {{d.bg}}; color: {{d.fg}}; font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center">{{d.n}}</div>
+        </sc-for>
+      </div>
+      <span style="font-size: 12px; color: #475569">A day counts when you log at least one meal. Miss one? A weekly freeze saves your streak once a week.</span>
+    </section>
+
+    <section aria-label="Food passport" style="background: #FFFFFF; border-radius: 20px; padding: 18px; display: flex; flex-direction: column; gap: 12px">
+      <div style="display: flex; justify-content: space-between; align-items: baseline">
+        <h2 style="margin: 0; font-size: 17px; font-weight: 800">Food passport</h2>
+        <span style="font-size: 13px; font-weight: 700; color: #475569">7 of 20 stamps</span>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px">
+        <sc-for list="{{stamps}}" as="s" hint-placeholder-count="12">
+          <div role="img" aria-label="{{s.aria}}" style="aspect-ratio: 1; border-radius: 50%; border: 2px {{s.line}} {{s.ring}}; background: {{s.bg}}; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px">
+            <span style="font-size: 12px; font-weight: 800; color: {{s.fg}}">{{s.code}}</span>
+            <span style="font-size: 10px; font-weight: 600; color: {{s.fg2}}">{{s.count}}</span>
+          </div>
+        </sc-for>
+      </div>
+      <span style="font-size: 12px; color: #475569">Each new cuisine you log adds a stamp. Try one new dish this week to unlock Korean.</span>
+    </section>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const cal = [];
+    const logged = new Set([1,2,3,4,5,6,8,9,10,11,12,13,14,15,16,17,18,19,22,23,24,25,26,27]);
+    for (let i = 1; i <= 28; i++) {
+      const on = logged.has(i), today = i === 28;
+      cal.push({
+        n: String(i),
+        aria: 'Day ' + i + (on ? ', logged' : today ? ', today' : ', missed'),
+        bg: today ? '#047857' : on ? '#BBF7D0' : '#F1F5F9',
+        fg: today ? '#FFFFFF' : on ? '#14532D' : '#64748B'
+      });
+    }
+    const got = [['THA','Thai',41],['JPN','Japanese',12],['CHN','Chinese',9],['ITA','Italian',6],['IND','Indian',3],['VNM','Vietnamese',2],['USA','American',4]];
+    const todo = [['KOR','Korean'],['MEX','Mexican'],['FRA','French'],['GRC','Greek'],['MYS','Malaysian']];
+    const stamps = got.map(([code, name, n]) => ({ code, count: n + '×', aria: name + ' stamp, ' + n + ' meals', line: 'solid', ring: '#B45309', bg: '#FEF3C7', fg: '#78350F', fg2: '#92400E' }))
+      .concat(todo.map(([code, name]) => ({ code, count: 'locked', aria: name + ' stamp, not yet', line: 'dashed', ring: '#94A3B8', bg: '#FFFFFF', fg: '#475569', fg2: '#64748B' })));
+    return { cal, stamps };
+  }
+}
+</script>
+</body>
+</html>

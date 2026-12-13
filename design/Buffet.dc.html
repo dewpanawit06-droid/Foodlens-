@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Food Lens – Buffet mode</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Thai:wght@400;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#047857}a:hover{color:#065f46}
+button{font-family:inherit}
+@keyframes fl-pulse{0%,100%{opacity:1}50%{opacity:.35}}
+.fl-live{animation:fl-pulse 1.6s ease-in-out infinite}
+@media (prefers-reduced-motion: reduce){.fl-live{animation:none}}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F3F7F4; font-family: 'Plus Jakarta Sans', 'Noto Sans Thai', system-ui, sans-serif; color: #0F172A; display: flex; flex-direction: column; overflow: hidden">
+  <div style="flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; padding: 16px 16px 12px">
+    <div style="display: flex; align-items: center; gap: 10px">
+      <a href="Snap.dc.html" aria-label="Back to camera" style="width: 44px; height: 44px; flex-shrink: 0; border-radius: 22px; background: #FFFFFF; border: 1px solid #D9E5DE; display: flex; align-items: center; justify-content: center; color: #0F172A">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></a>
+      <div style="flex: 1; display: flex; flex-direction: column; gap: 1px; min-width: 0">
+        <h1 style="margin: 0; font-size: 18px; font-weight: 800">Buffet: shabu &amp; sushi</h1>
+        <span style="font-size: 12px; font-weight: 600; color: #475569; display: flex; align-items: center; gap: 6px"><span class="fl-live" aria-hidden="true" style="width: 8px; height: 8px; border-radius: 4px; background: #DC2626; display: block"></span>Live · started 18:40 · 52 min</span>
+      </div>
+    </div>
+
+    <section aria-label="Buffet total" role="status" style="background: #FFFFFF; border-radius: 20px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px">
+      <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px">
+        <span style="font-size: 30px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1">{{total}} <span style="font-size: 14px; font-weight: 700; color: #475569">kcal so far</span></span>
+        <span style="font-size: 12px; font-weight: 700; color: #475569; text-align: right">about<br>{{range}}</span>
+      </div>
+      <div aria-hidden="true" style="position: relative; height: 10px; border-radius: 5px; background: #E3EEE8; overflow: hidden">
+        <div style="position: absolute; left: 0; top: 0; bottom: 0; width: {{roomPct}}; background: #047857"></div>
+        <div style="position: absolute; top: 0; bottom: 0; left: {{roomPct}}; width: {{overPct}}; background: #F97316"></div>
+      </div>
+      <div style="display: flex; justify-content: space-between; font-size: 12px; font-weight: 700"><span style="color: #047857">Room today: 1,100 kcal</span><span style="color: #9A3412">{{overText}}</span></div>
+      <p style="margin: 0; font-size: 14px; font-weight: 800; color: #0F172A">{{cheer}}</p>
+    </section>
+
+    <div role="tablist" aria-label="Buffet type" style="padding: 4px; border-radius: 999px; background: #E3EEE8; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px">
+      <sc-for list="{{tabs}}" as="t" hint-placeholder-count="2">
+        <sc-if value="{{t.on}}" hint-placeholder-val="{{ false }}">
+          <button type="button" role="tab" aria-selected="true" onClick="{{t.pick}}" style="min-height: 44px; border: 0; border-radius: 999px; background: #FFFFFF; color: #0F172A; font-size: 13px; font-weight: 800; cursor: pointer">{{t.label}}</button>
+        </sc-if>
+        <sc-if value="{{t.off}}" hint-placeholder-val="{{ true }}">
+          <button type="button" role="tab" aria-selected="false" onClick="{{t.pick}}" style="min-height: 44px; border: 0; border-radius: 999px; background: transparent; color: #475569; font-size: 13px; font-weight: 700; cursor: pointer">{{t.label}}</button>
+        </sc-if>
+      </sc-for>
+    </div>
+
+    <sc-if value="{{isServe}}" hint-placeholder-val="{{ true }}">
+      <section aria-label="Serve-yourself rounds" style="background: #FFFFFF; border-radius: 18px; padding: 6px 12px 8px">
+        <div style="display: flex; align-items: center; gap: 10px; min-height: 58px; border-bottom: 1px solid #EEF2EF">
+          <span style="width: 36px; height: 36px; flex-shrink: 0; border-radius: 10px; background: #E9F5EE; color: #047857; font-size: 13px; font-weight: 800; display: flex; align-items: center; justify-content: center">R1</span>
+          <div style="flex: 1; display: flex; flex-direction: column; gap: 1px"><span style="font-size: 14px; font-weight: 700">Salad + salmon sashimi</span><span style="font-size: 11px; font-weight: 600; color: #475569">18:45 · all eaten</span></div>
+          <span style="font-size: 14px; font-weight: 800">280</span>
+        </div>
+        <div style="display: flex; align-items: center; gap: 10px; min-height: 58px; border-bottom: 1px solid #EEF2EF">
+          <span style="width: 36px; height: 36px; flex-shrink: 0; border-radius: 10px; background: #E9F5EE; color: #047857; font-size: 13px; font-weight: 800; display: flex; align-items: center; justify-content: center">R2</span>
+          <div style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px; font-weight: 700">Fried chicken + fried rice</span><span style="align-self: flex-start; font-size: 11px; font-weight: 800; color: #065F46; background: #D1FAE5; padding: 2px 6px; border-radius: 6px">After-photo: ⅓ left · −170</span></div>
+          <span style="font-size: 14px; font-weight: 800">350</span>
+        </div>
+        <div style="display: flex; align-items: center; gap: 10px; min-height: 58px; border-bottom: 1px solid #EEF2EF">
+          <span style="width: 36px; height: 36px; flex-shrink: 0; border-radius: 10px; background: #FDF2E4; color: #9A3412; font-size: 13px; font-weight: 800; display: flex; align-items: center; justify-content: center">R3</span>
+          <div style="flex: 1; display: flex; flex-direction: column; gap: 1px"><span style="font-size: 14px; font-weight: 700">Mango sticky rice + ice cream</span><span style="font-size: 11px; font-weight: 600; color: #475569">19:28 · all eaten</span></div>
+          <span style="font-size: 14px; font-weight: 800">350</span>
+        </div>
+        <div style="display: flex; align-items: center; gap: 8px; min-height: 58px">
+          <div style="flex: 1; display: flex; flex-direction: column; gap: 1px"><span style="font-size: 14px; font-weight: 700">Sushi, tap per piece</span><span style="font-size: 11px; font-weight: 600; color: #475569">~55 kcal each · {{sushiKcal}} kcal</span></div>
+          <button type="button" aria-label="One less sushi" onClick="{{sushiDec}}" style="width: 44px; height: 44px; border-radius: 22px; border: 1px solid #D9E5DE; background: #F3F7F4; color: #0F172A; font-size: 20px; font-weight: 700; cursor: pointer">−</button>
+          <span style="width: 28px; text-align: center; font-size: 16px; font-weight: 800">{{sushi}}</span>
+          <button type="button" aria-label="One more sushi" onClick="{{sushiInc}}" style="width: 44px; height: 44px; border-radius: 22px; border: 0; background: #047857; color: #FFFFFF; font-size: 15px; font-weight: 800; cursor: pointer">+1</button>
+        </div>
+      </section>
+    </sc-if>
+
+    <sc-if value="{{isTable}}" hint-placeholder-val="{{ false }}">
+      <section aria-label="Cook-at-table plates" style="background: #FFFFFF; border-radius: 18px; padding: 6px 12px 8px">
+        <span style="display: block; padding: 6px 0 4px; font-size: 12px; font-weight: 700; color: #475569">Raw plates snapped before cooking</span>
+        <div style="display: flex; justify-content: space-between; align-items: center; min-height: 40px; border-top: 1px solid #EEF2EF; font-size: 14px"><span style="font-weight: 700">Pork slices · 3 plates</span><span style="font-weight: 800">660</span></div>
+        <div style="display: flex; justify-content: space-between; align-items: center; min-height: 40px; border-top: 1px solid #EEF2EF; font-size: 14px"><span style="font-weight: 700">Beef slices · 2 plates</span><span style="font-weight: 800">500</span></div>
+        <div style="display: flex; justify-content: space-between; align-items: center; min-height: 40px; border-top: 1px solid #EEF2EF; font-size: 14px"><span style="font-weight: 700">Veg &amp; mushrooms · 2 plates</span><span style="font-weight: 800">120</span></div>
+        <div style="display: flex; justify-content: space-between; align-items: center; min-height: 40px; border-top: 1px solid #EEF2EF; font-size: 14px"><span style="font-weight: 700">Glass noodles + 2 eggs</span><span style="font-weight: 800">300</span></div>
+        <div style="display: flex; align-items: center; gap: 8px; min-height: 58px; border-top: 1px solid #EEF2EF">
+          <div style="flex: 1; display: flex; flex-direction: column; gap: 1px"><span style="font-size: 14px; font-weight: 800">Sharing the pot with</span><span style="font-size: 11px; font-weight: 600; color: #475569">Pot 1,580 kcal ÷ {{share}}</span></div>
+          <button type="button" aria-label="Fewer people" onClick="{{shareDec}}" style="width: 44px; height: 44px; border-radius: 22px; border: 1px solid #D9E5DE; background: #F3F7F4; color: #0F172A; font-size: 20px; font-weight: 700; cursor: pointer">−</button>
+          <span style="width: 64px; text-align: center; font-size: 14px; font-weight: 800">{{shareLabel}}</span>
+          <button type="button" aria-label="More people" onClick="{{shareInc}}" style="width: 44px; height: 44px; border-radius: 22px; border: 1px solid #D9E5DE; background: #F3F7F4; color: #0F172A; font-size: 20px; font-weight: 700; cursor: pointer">+</button>
+        </div>
+        <div style="display: flex; justify-content: space-between; align-items: center; min-height: 40px; border-top: 1px solid #EEF2EF; font-size: 13px"><span style="font-weight: 600; color: #475569">+ Broth &amp; dipping sauce (est.)</span><span style="font-weight: 800">150</span></div>
+        <div style="display: flex; justify-content: space-between; align-items: center; min-height: 40px; border-top: 2px solid #D9E5DE; font-size: 15px"><span style="font-weight: 800">Your share</span><span style="font-weight: 800; color: #047857">{{tableKcal}} kcal</span></div>
+      </section>
+    </sc-if>
+  </div>
+
+  <div style="flex-shrink: 0; padding: 12px 16px 24px; background: #FFFFFF; border-top: 1px solid #E1EAE4; display: grid; grid-template-columns: 3fr 2fr; gap: 10px">
+    <a href="Snap.dc.html" style="min-height: 56px; border-radius: 16px; background: #047857; color: #FFFFFF; display: flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none; font-size: 15px; font-weight: 800">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"/><circle cx="12" cy="13" r="3.5"/></svg>Snap round 4</a>
+    <a href="Logged.dc.html" style="min-height: 56px; border-radius: 16px; border: 2px solid #D9E5DE; background: #FFFFFF; color: #0F172A; display: flex; align-items: center; justify-content: center; text-decoration: none; font-size: 15px; font-weight: 800">Finish</a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { tab: 'serve', sushi: 6, share: 3 };
+  }
+  renderVals() {
+    const st = this.state;
+    const serveRounds = 280 + 350 + 350;
+    const sushiKcal = st.sushi * 55;
+    const tableKcal = Math.round(1580 / st.share) + 150;
+    const total = serveRounds + sushiKcal + tableKcal;
+    const room = 1100;
+    const scale = Math.max(total, room);
+    const over = total - room;
+    let cheer = 'Plenty of room. Enjoy every round!';
+    if (over > 0 && over <= 500) cheer = 'A little past today, no stress. Tomorrow goes lighter.';
+    else if (over > 500) cheer = 'Feast mode! Tomorrow’s plan is already going lighter.';
+    else if (room - total < 250) cheer = 'Nearly at today’s room. Dessert round?';
+    const fmt = (n) => n.toLocaleString('en-US');
+    return {
+      total: fmt(total),
+      range: fmt(Math.round(total * 0.88 / 10) * 10) + '–' + fmt(Math.round(total * 1.15 / 10) * 10),
+      roomPct: Math.round(Math.min(total, room) / scale * 100) + '%',
+      overPct: Math.round(Math.max(0, over) / scale * 100) + '%',
+      overText: over > 0 ? '+' + fmt(over) + ' past today' : fmt(-over) + ' left',
+      cheer,
+      isServe: st.tab === 'serve',
+      isTable: st.tab === 'table',
+      tabs: [['serve', 'Serve yourself · ' + fmt(serveRounds + sushiKcal)], ['table', 'Cook at table · ' + fmt(tableKcal)]].map(([id, label]) => ({ label, on: st.tab === id, off: st.tab !== id, pick: () => this.setState({ tab: id }) })),
+      sushi: String(st.sushi),
+      sushiKcal: fmt(sushiKcal),
+      sushiInc: () => this.setState({ sushi: st.sushi + 1 }),
+      sushiDec: () => this.setState({ sushi: Math.max(0, st.sushi - 1) }),
+      share: String(st.share),
+      shareLabel: st.share === 1 ? 'just me' : st.share + ' people',
+      shareInc: () => this.setState({ share: Math.min(12, st.share + 1) }),
+      shareDec: () => this.setState({ share: Math.max(1, st.share - 1) }),
+      tableKcal: fmt(tableKcal)
+    };
+  }
+}
+</script>
+</body>
+</html>

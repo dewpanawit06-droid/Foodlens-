@@ -1,0 +1,61 @@
+/** Design tokens, taken from the Food Lens design canvas. */
+export const C = {
+  bg: '#F3F7F4',
+  card: '#FFFFFF',
+  ink: '#0F172A',
+  muted: '#475569',
+  faint: '#64748B',
+  line: '#D9E5DE',
+  divider: '#EEF3F0',
+  navLine: '#E1EAE4',
+  accent: '#047857',
+  accentDark: '#065F46',
+  accentSoft: '#ECFDF5',
+  accentSoftLine: '#A7F3D0',
+  ring: '#E3EEE8',
+  protein: '#2563EB',
+  proteinText: '#1D4ED8',
+  proteinTrack: '#E8EDF5',
+  carbs: '#B45309',
+  carbsTrack: '#F4EDE3',
+  fat: '#7C3AED',
+  fatTrack: '#EFEAF8',
+  streakBg: '#FFEDD5',
+  streakInk: '#9A3412',
+  flame: '#F97316',
+  flameLine: '#C2410C',
+  stampBg: '#FEF3C7',
+  stampInk: '#78350F',
+  stampRing: '#B45309',
+  warnBg: '#FFFBEB',
+  warnLine: '#FCD34D',
+  warnInk: '#78350F',
+  danger: '#B91C1C',
+  dangerLine: '#FCA5A5',
+  over: '#F59E0B',
+  barSoft: '#A7D7BF',
+  white: '#FFFFFF',
+  camBg: '#0B1410',
+} as const;
+
+export const F = {
+  regular: 'PlusJakartaSans_400Regular',
+  medium: 'PlusJakartaSans_500Medium',
+  semibold: 'PlusJakartaSans_600SemiBold',
+  bold: 'PlusJakartaSans_700Bold',
+  heavy: 'PlusJakartaSans_800ExtraBold',
+} as const;
+
+export const R = { card: 20, row: 16, control: 12, pill: 999 } as const;
+
+export const CUISINE_TINT: Record<string, string> = {
+  THA: '#E9F5EE',
+  JPN: '#FDF2E4',
+  CHN: '#FDEBEB',
+  KOR: '#FCE7F3',
+  VNM: '#ECFCCB',
+  IND: '#FEF3C7',
+  ITA: '#FEE2E2',
+  USA: '#E0F2FE',
+  OTH: '#EEF2FB',
+};

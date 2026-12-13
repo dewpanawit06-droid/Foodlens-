@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Food Lens – Review meal</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Thai:wght@400;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#047857}a:hover{color:#065f46}
+button{font-family:inherit}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F3F7F4; font-family: 'Plus Jakarta Sans', 'Noto Sans Thai', system-ui, sans-serif; color: #0F172A; display: flex; flex-direction: column; overflow: hidden">
+  <div style="flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; padding: 16px 16px 12px">
+    <div style="display: flex; align-items: center; gap: 8px">
+      <a href="Snap.dc.html" aria-label="Back to camera" style="width: 44px; height: 44px; border-radius: 22px; background: #FFFFFF; border: 1px solid #D9E5DE; display: flex; align-items: center; justify-content: center; color: #0F172A">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></a>
+      <h1 style="margin: 0; font-size: 18px; font-weight: 800">Review meal</h1>
+    </div>
+
+    <div style="height: 140px; flex-shrink: 0; border-radius: 20px; background: #2A2620; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center">
+      <svg width="130" height="130" viewBox="0 0 300 300" role="img" aria-label="Your meal photo">
+        <circle cx="150" cy="150" r="128" fill="#F4F1EA"/>
+        <ellipse cx="112" cy="160" rx="58" ry="46" fill="#FBF9F4" stroke="#E8E1D2" stroke-width="3"/>
+        <path d="M150 100 q30 -14 56 6 q20 22 6 52 q-18 26 -50 14 q-28 -14 -24 -42 q2 -20 12 -30z" fill="#7A4A22"/>
+        <path d="M168 118 q8 -6 14 2 M182 138 q8 -4 12 4 M160 150 q6 -6 12 0" stroke="#3F7D3A" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <circle cx="196" cy="198" r="30" fill="#FFFFFF"/>
+        <circle cx="200" cy="196" r="13" fill="#F5B700"/>
+      </svg>
+      <span style="position: absolute; left: 12px; bottom: 12px; background: rgba(11,18,16,0.8); color: #FFFFFF; font-size: 12px; font-weight: 700; padding: 6px 10px; border-radius: 999px">4 items found · Dinner plate 26 cm</span>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 2px">
+      <span style="font-size: 12px; font-weight: 700; color: #047857">THAI · LUNCH</span>
+      <h2 style="margin: 0; font-size: 20px; font-weight: 800">Pad kra pao gai <span style="font-weight: 600; color: #475569; font-size: 16px">ผัดกะเพราไก่</span></h2>
+    </div>
+
+    <section aria-label="Detected items — tap minus or plus to correct" style="background: #FFFFFF; border-radius: 18px; padding: 4px 12px">
+      <sc-for list="{{items}}" as="it" hint-placeholder-count="4">
+        <div style="display: flex; align-items: center; gap: 8px; min-height: 64px; border-bottom: 1px solid #EEF2EF">
+          <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+            <span style="font-size: 14px; font-weight: 700; line-height: 1.25">{{it.name}}</span>
+            <span style="font-size: 11px; font-weight: 600; color: #475569">{{it.source}}</span>
+          </div>
+          <div style="display: flex; align-items: center">
+            <button type="button" aria-label="Less {{it.name}}" onClick="{{it.dec}}" style="width: 44px; height: 44px; border-radius: 22px; border: 1px solid #D9E5DE; background: #F3F7F4; color: #0F172A; font-size: 20px; font-weight: 700; cursor: pointer">−</button>
+            <span style="width: 52px; text-align: center; font-size: 13px; font-weight: 700">{{it.grams}}</span>
+            <button type="button" aria-label="More {{it.name}}" onClick="{{it.inc}}" style="width: 44px; height: 44px; border-radius: 22px; border: 1px solid #D9E5DE; background: #F3F7F4; color: #0F172A; font-size: 20px; font-weight: 700; cursor: pointer">+</button>
+          </div>
+          <span style="width: 40px; text-align: right; font-size: 14px; font-weight: 800">{{it.kcal}}</span>
+        </div>
+      </sc-for>
+    </section>
+
+    <section aria-label="Meal totals" style="background: #FFFFFF; border-radius: 18px; padding: 12px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; text-align: center">
+      <div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 18px; font-weight: 800">{{kcal}}</span><span style="font-size: 11px; font-weight: 600; color: #475569">kcal</span></div>
+      <div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 18px; font-weight: 800; color: #1D4ED8">{{p}} g</span><span style="font-size: 11px; font-weight: 600; color: #475569">Protein</span></div>
+      <div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 18px; font-weight: 800; color: #92400E">{{c}} g</span><span style="font-size: 11px; font-weight: 600; color: #475569">Carbs</span></div>
+      <div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 18px; font-weight: 800; color: #6D28D9">{{f}} g</span><span style="font-size: 11px; font-weight: 600; color: #475569">Fat</span></div>
+    </section>
+
+    <p style="margin: 0; font-size: 11px; line-height: 1.5; color: #475569">Cooking oil isn't visible in photos, so it's added from the typical recipe. Values from the Thai Food Composition Table (INMU) and USDA FoodData Central.</p>
+  </div>
+
+  <div style="flex-shrink: 0; padding: 12px 16px 24px; background: #FFFFFF; border-top: 1px solid #E1EAE4">
+    <a href="Logged.dc.html" style="min-height: 56px; border-radius: 16px; background: #047857; color: #FFFFFF; display: flex; align-items: center; justify-content: center; text-decoration: none; font-size: 16px; font-weight: 800">Log meal · {{kcal}} kcal</a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { g: { chicken: 150, oil: 10, rice: 200, egg: 50 } };
+  }
+  renderVals() {
+    const foods = [
+      { id: 'chicken', name: 'Basil chicken stir-fry', source: 'Thai FCD (INMU)', step: 25, kcal: 1.333, p: 0.16, c: 0.04, f: 0.06 },
+      { id: 'oil', name: 'Cooking oil (hidden, est.)', source: 'Typical recipe · USDA', step: 5, kcal: 8.8, p: 0, c: 0, f: 1.0 },
+      { id: 'rice', name: 'Jasmine rice', source: 'USDA FoodData Central', step: 25, kcal: 1.3, p: 0.025, c: 0.285, f: 0 },
+      { id: 'egg', name: 'Fried egg (khai dao)', source: 'Thai FCD (INMU)', step: 50, kcal: 1.9, p: 0.12, c: 0, f: 0.14 }
+    ];
+    const g = this.state.g;
+    const set = (id, v) => this.setState({ g: { ...g, [id]: Math.max(0, v) } });
+    let K = 0, P = 0, C = 0, F = 0;
+    const items = foods.map((x) => {
+      const w = g[x.id];
+      K += w * x.kcal; P += w * x.p; C += w * x.c; F += w * x.f;
+      return {
+        name: x.name,
+        source: x.source,
+        grams: w + ' g',
+        kcal: String(Math.round(w * x.kcal)),
+        dec: () => set(x.id, w - x.step),
+        inc: () => set(x.id, w + x.step)
+      };
+    });
+    return { items, kcal: String(Math.round(K)), p: String(Math.round(P)), c: String(Math.round(C)), f: String(Math.round(F)) };
+  }
+}
+</script>
+</body>
+</html>

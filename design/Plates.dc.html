@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Food Lens – My plates</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Thai:wght@400;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#047857}a:hover{color:#065f46}
+button{font-family:inherit}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F3F7F4; font-family: 'Plus Jakarta Sans', 'Noto Sans Thai', system-ui, sans-serif; color: #0F172A; display: flex; flex-direction: column; overflow: hidden">
+  <div style="flex: 1; display: flex; flex-direction: column; gap: 14px; padding: 24px 20px 12px">
+    <div style="display: flex; flex-direction: column; gap: 4px">
+      <h1 style="margin: 0; font-size: 28px; font-weight: 800; letter-spacing: -0.02em">My plates</h1>
+      <p style="margin: 0; font-size: 14px; line-height: 1.45; color: #475569">Measure each plate once. Food Lens uses it as a ruler to judge how much food is on it.</p>
+    </div>
+
+    <section aria-label="Saved plates and bowls" style="display: flex; flex-direction: column; gap: 8px">
+      <div style="background: #FFFFFF; border-radius: 16px; padding: 10px 14px; display: flex; align-items: center; gap: 14px; border: 2px solid #047857">
+        <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20" fill="#F4F1EA" stroke="#CFC6B4" stroke-width="2"/><circle cx="22" cy="22" r="14" fill="none" stroke="#E4DED2" stroke-width="2"/></svg>
+        <div style="flex: 1; display: flex; flex-direction: column; gap: 2px">
+          <span style="font-size: 15px; font-weight: 700">Dinner plate</span>
+          <span style="font-size: 12px; color: #475569">Flat · 26 cm across</span>
+        </div>
+        <span style="font-size: 11px; font-weight: 800; color: #FFFFFF; background: #047857; padding: 4px 8px; border-radius: 999px">DEFAULT</span>
+      </div>
+      <div style="background: #FFFFFF; border-radius: 16px; padding: 10px 14px; display: flex; align-items: center; gap: 14px; border: 2px solid transparent">
+        <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><path d="M10 18 H34 Q33 32 22 34 Q11 32 10 18 Z" fill="#FFFFFF" stroke="#9FB3C8" stroke-width="2"/><ellipse cx="22" cy="18" rx="12" ry="3" fill="#EEF2F7" stroke="#9FB3C8" stroke-width="2"/></svg>
+        <div style="flex: 1; display: flex; flex-direction: column; gap: 2px">
+          <span style="font-size: 15px; font-weight: 700">Rice bowl</span>
+          <span style="font-size: 12px; color: #475569">Bowl · 12 cm across, 6 cm deep</span>
+        </div>
+      </div>
+      <div style="background: #FFFFFF; border-radius: 16px; padding: 10px 14px; display: flex; align-items: center; gap: 14px; border: 2px solid transparent">
+        <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="17" fill="#FFFFFF" stroke="#7DB8A4" stroke-width="2"/><circle cx="22" cy="22" r="11" fill="none" stroke="#CFE6DD" stroke-width="2"/></svg>
+        <div style="flex: 1; display: flex; flex-direction: column; gap: 2px">
+          <span style="font-size: 15px; font-weight: 700">Street-food plate</span>
+          <span style="font-size: 12px; color: #475569">Flat · 22 cm across</span>
+        </div>
+      </div>
+      <div style="background: #FFFFFF; border-radius: 16px; padding: 10px 14px; display: flex; align-items: center; gap: 14px; border: 2px solid transparent">
+        <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><path d="M6 16 H38 Q36 34 22 36 Q8 34 6 16 Z" fill="#FFFFFF" stroke="#C08457" stroke-width="2"/><ellipse cx="22" cy="16" rx="16" ry="4" fill="#FBF1E8" stroke="#C08457" stroke-width="2"/></svg>
+        <div style="flex: 1; display: flex; flex-direction: column; gap: 2px">
+          <span style="font-size: 15px; font-weight: 700">Ramen bowl</span>
+          <span style="font-size: 12px; color: #475569">Bowl · 20 cm across, 9 cm deep</span>
+        </div>
+      </div>
+    </section>
+
+    <section aria-label="Add a plate" style="background: #FFFFFF; border-radius: 20px; padding: 16px; display: flex; flex-direction: column; gap: 12px">
+      <h2 style="margin: 0; font-size: 16px; font-weight: 800">Add a plate or bowl</h2>
+      <ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px">
+        <li style="display: flex; gap: 10px; align-items: flex-start; font-size: 13px; line-height: 1.4"><span style="width: 24px; height: 24px; flex-shrink: 0; border-radius: 12px; background: #D1FAE5; color: #065F46; font-weight: 800; font-size: 12px; display: flex; align-items: center; justify-content: center">1</span>Put the empty plate on a table with any bank-style card next to it.</li>
+        <li style="display: flex; gap: 10px; align-items: flex-start; font-size: 13px; line-height: 1.4"><span style="width: 24px; height: 24px; flex-shrink: 0; border-radius: 12px; background: #D1FAE5; color: #065F46; font-weight: 800; font-size: 12px; display: flex; align-items: center; justify-content: center">2</span>Take one photo from straight above. The card's known size gives the scale.</li>
+        <li style="display: flex; gap: 10px; align-items: flex-start; font-size: 13px; line-height: 1.4"><span style="width: 24px; height: 24px; flex-shrink: 0; border-radius: 12px; background: #D1FAE5; color: #065F46; font-weight: 800; font-size: 12px; display: flex; align-items: center; justify-content: center">3</span>Give it a name. Or skip the photo and type the size in cm.</li>
+      </ol>
+      <button type="button" style="min-height: 48px; border-radius: 14px; border: 0; background: #047857; color: #FFFFFF; font-size: 15px; font-weight: 800; cursor: pointer">Measure a new plate</button>
+    </section>
+  </div>
+
+  <nav aria-label="Main" style="height: 84px; flex-shrink: 0; background: #FFFFFF; border-top: 1px solid #E1EAE4; display: flex; align-items: center; justify-content: space-around; padding: 0 8px 8px">
+    <a href="Main.dc.html" style="width: 64px; min-height: 48px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; text-decoration: none; color: #475569; font-size: 11px; font-weight: 600">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Today</a>
+    <a href="Tomorrow.dc.html" style="width: 64px; min-height: 48px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; text-decoration: none; color: #475569; font-size: 11px; font-weight: 600">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M12 14v4M10 16h4"/></svg>Tomorrow</a>
+    <a href="Snap.dc.html" aria-label="Snap a meal" style="width: 64px; height: 64px; margin-top: -30px; border-radius: 32px; background: #047857; color: #FFFFFF; display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 16px rgba(4,120,87,0.35); border: 4px solid #F3F7F4">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"/><circle cx="12" cy="13" r="3.5"/></svg></a>
+    <a href="Plates.dc.html" aria-current="page" style="width: 64px; min-height: 48px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; text-decoration: none; color: #047857; font-size: 11px; font-weight: 700">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/></svg>Plates</a>
+    <button type="button" style="width: 64px; min-height: 48px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; border: 0; background: none; color: #475569; font-size: 11px; font-weight: 600; cursor: pointer">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15v3M12 10v8M17 6v12"/></svg>History</button>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

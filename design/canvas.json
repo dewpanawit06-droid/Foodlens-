@@ -1,0 +1,177 @@
+{
+  "v": 3,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-08T09:00:00Z"
+  },
+  "title": "Food Lens \u2013 Calorie Tracker App Design",
+  "launch": {
+    "view": "canvas"
+  },
+  "pages": [],
+  "boards": {
+    "Main.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "1 \u00b7 Today",
+      "is_interactive": true
+    },
+    "Snap.dc.html": {
+      "x": 470,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "2 \u00b7 Snap a meal",
+      "is_interactive": true
+    },
+    "Result.dc.html": {
+      "x": 940,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "3 \u00b7 Review & correct",
+      "is_interactive": true
+    },
+    "Plates.dc.html": {
+      "x": 1410,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "4 \u00b7 My plates (portion ruler)",
+      "is_interactive": true
+    },
+    "Snack.dc.html": {
+      "x": 1880,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "5 \u00b7 Snack pack: how much did you eat?",
+      "is_interactive": true
+    },
+    "Logged.dc.html": {
+      "x": 2350,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "6 \u00b7 Meal logged (celebration)",
+      "is_interactive": true
+    },
+    "Tomorrow.dc.html": {
+      "x": 2820,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "7 \u00b7 What to eat tomorrow",
+      "is_interactive": true
+    },
+    "GetIt.dc.html": {
+      "x": 3290,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "8 \u00b7 Buy day: get it nearby",
+      "is_interactive": true
+    },
+    "MyMenu.dc.html": {
+      "x": 3760,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "9 \u00b7 Cook day: my menu",
+      "is_interactive": true
+    },
+    "Buffet.dc.html": {
+      "x": 4230,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "10 \u00b7 Buffet mode",
+      "is_interactive": true
+    },
+    "History.dc.html": {
+      "x": 0,
+      "y": 1300,
+      "w": 390,
+      "h": 844,
+      "title": "11 \u00b7 History",
+      "is_interactive": true
+    },
+    "Edit.dc.html": {
+      "x": 470,
+      "y": 1300,
+      "w": 390,
+      "h": 844,
+      "title": "12 \u00b7 Edit a logged meal",
+      "is_interactive": true
+    },
+    "Passport.dc.html": {
+      "x": 940,
+      "y": 1300,
+      "w": 390,
+      "h": 844,
+      "title": "13 \u00b7 Streak & food passport",
+      "is_interactive": true
+    },
+    "Settings.dc.html": {
+      "x": 1410,
+      "y": 1300,
+      "w": 390,
+      "h": 844,
+      "title": "14 \u00b7 Profile & settings",
+      "is_interactive": true
+    },
+    "Onboarding.dc.html": {
+      "x": 1880,
+      "y": 1300,
+      "w": 390,
+      "h": 844,
+      "title": "15 \u00b7 First run: your targets",
+      "is_interactive": true
+    },
+    "Shopping.dc.html": {
+      "x": 2350,
+      "y": 1300,
+      "w": 390,
+      "h": 844,
+      "title": "16 \u00b7 Shopping list",
+      "is_interactive": true
+    }
+  },
+  "order": [
+    "Main.dc.html",
+    "Snap.dc.html",
+    "Result.dc.html",
+    "Plates.dc.html",
+    "Snack.dc.html",
+    "Logged.dc.html",
+    "Tomorrow.dc.html",
+    "GetIt.dc.html",
+    "MyMenu.dc.html",
+    "Buffet.dc.html",
+    "History.dc.html",
+    "Edit.dc.html",
+    "Passport.dc.html",
+    "Settings.dc.html",
+    "Onboarding.dc.html",
+    "Shopping.dc.html"
+  ],
+  "notes": {
+    "title": {
+      "x": 0,
+      "y": -260,
+      "text": "Food Lens \u2014 plan it, get it or cook it, snap it, log it",
+      "kind": "title1",
+      "maxW": 4620
+    },
+    "row2": {
+      "x": 0,
+      "y": 1040,
+      "text": "Track it, fix it, keep it going",
+      "kind": "title1",
+      "maxW": 2740
+    }
+  },
+  "designSystems": []
+}
