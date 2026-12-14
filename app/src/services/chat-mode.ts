@@ -56,7 +56,19 @@ export function buildChatPrompt(hint: string): string {
   ].join('\n');
 }
 
-const num = z.preprocess((v) => (typeof v === 'string' ? Number(v.replace(/[^\d.\-]/g, '')) : v), z.number().finite()).catch(0);
+/**
+ * Chat apps write "~150 g", "150–200", "15 g (1 tbsp)" or "1,200". Read the first number
+ * (a range counts as its middle) instead of gluing every digit together.
+ */
+export function readNumber(v: string): number {
+  const s = v.replace(/(\d),(?=\d{3}(?!\d))/g, '$1');
+  const range = s.match(/(\d+(?:\.\d+)?)\s*(?:-|–|—|to|ถึง)\s*(\d+(?:\.\d+)?)/i);
+  if (range) return (Number(range[1]) + Number(range[2])) / 2;
+  const first = s.match(/-?\d+(?:\.\d+)?/);
+  return first ? Number(first[0]) : NaN;
+}
+
+const num = z.preprocess((v) => (typeof v === 'string' ? readNumber(v) : v), z.number().finite()).catch(0);
 const str = z.preprocess((v) => (v == null ? '' : String(v)), z.string()).catch('');
 const bool = (d: boolean) => z.preprocess((v) => (typeof v === 'string' ? v.toLowerCase() === 'true' : v), z.boolean()).catch(d);
 

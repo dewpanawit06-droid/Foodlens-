@@ -3,7 +3,7 @@ import { Pressable, View } from 'react-native';
 
 import { Icon } from '@/components/icons';
 import { Banner, Button, Card, Chips, Screen, T } from '@/components/ui';
-import { longDate, SLOT_LABEL } from '@/domain/dates';
+import { dayKey, longDate, SLOT_LABEL } from '@/domain/dates';
 import { nextOption, PLAN_SLOTS, shoppingList, summarize, type WhereFilter } from '@/domain/planner';
 import { useTomorrowPlan } from '@/hooks/use-plan';
 import { isNewStamp } from '@/domain/streak';
@@ -14,7 +14,7 @@ import { C } from '@/theme';
 const BUDGETS = [200, 350, 600, 0];
 
 export default function Tomorrow() {
-  const { tomorrow, plan, setPlan, result, extra, proteinGap, kcalOver, loggedToday } = useTomorrowPlan();
+  const { today, tomorrow, plan, setPlan, result, extra, proteinGap, kcalOver, loggedToday } = useTomorrowPlan();
   const meals = useStore((s) => s.meals);
   const targets = useStore((s) => s.targets);
   const cur = useStore((s) => s.settings.currency);
@@ -36,7 +36,7 @@ export default function Tomorrow() {
   let note = '';
   if (loggedToday && proteinGap > 20) note = `${proteinGap} g short on protein today, so this plan is protein-rich.`;
   else if (kcalOver > 150) note = `${kcalOver} kcal over today, so tomorrow goes about ${Math.min(300, Math.round(kcalOver / 2))} kcal lighter.`;
-  else if (buffet) note = 'Buffet day today. Tomorrow’s plan is balanced to even it out.';
+  else if (buffet && dayKey(new Date(buffet.startedAt)) === today) note = 'Buffet day today. Tomorrow’s plan is balanced to even it out.';
 
   return (
     <Screen bottom={8}>

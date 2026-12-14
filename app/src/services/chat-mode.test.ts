@@ -55,4 +55,16 @@ describe('chat mode', () => {
     expect(() => parseChatAnswer('{"isFood": true, "title": "x"')).toThrow(/cut off|No answer/);
     expect(() => parseChatAnswer('{"isFood": true, "items": []}')).toThrow(/no food items/);
   });
+  it('reads numbers written with ranges, units and notes', () => {
+    const grams = (g: string) =>
+      parseChatAnswer(JSON.stringify({ isFood: true, title: 'Rice', items: [{ name: 'Rice', grams: g, kcalPer100: 130 }] })).items[0].grams;
+    expect(grams('~150 g')).toBe(150);
+    expect(grams('150–200')).toBe(175);
+    expect(grams('150-200 g')).toBe(175);
+    expect(grams('about 150 to 200 g')).toBe(175);
+    expect(grams('15 g (1 tbsp)')).toBe(15);
+    expect(grams('1,200')).toBe(1200);
+    expect(grams('150 กรัม')).toBe(150);
+    expect(grams('2.5')).toBe(2.5);
+  });
 });
