@@ -10,6 +10,7 @@ The app is an Expo (React Native) app for iPhone and Android, and it also runs i
 | --- | --- |
 | **Today** | Calorie ring, protein/carb/fat bars, today's meals, photos waiting for review, a live buffet |
 | **Snap** | Four modes: **Meal**, **Buffet** (one photo per round), **Snack** (read the pack label) and **Barcode** (Open Food Facts). Pick a saved plate so Claude can judge portion size |
+| **Analyse in your chat app** | Free mode: copy the instructions, share the photo to Claude or Gemini, paste the answer back |
 | **Review** | Items with a `−`/`+` gram stepper, a calorie range, the hidden oil/sugar that photos can't show, a meal-slot picker, and Log |
 | **Logged** | A passport stamp, your streak this week and the cuisines you've eaten this week |
 | **Snack pack** | A slider or quick picks (a few / half / most / all). Calories follow the amount you ate |
@@ -27,7 +28,7 @@ Photos are never lost. If the phone is offline or the API fails, the photo stays
 
 ## Design
 
-All screens follow the **Food Lens claude-design canvas**: <https://claude.ai/artifact/XPizqknYwqxdoTzm8Fj4pv>. It has 16 boards, and a copy of each is in [`design/`](design/). The colours, type (Plus Jakarta Sans), spacing and copy in `app/src/theme.ts` and the screens come from those boards.
+All screens follow the **Food Lens claude-design canvas**: <https://claude.ai/artifact/XPizqknYwqxdoTzm8Fj4pv>. It has 17 boards, and a copy of each is in [`design/`](design/). The colours, type (Plus Jakarta Sans), spacing and copy in `app/src/theme.ts` and the screens come from those boards.
 
 ## Run it
 
@@ -39,20 +40,21 @@ npm install
 npx expo start          # scan the QR code with Expo Go, or press w for web
 ```
 
-On first run you set your targets. Then open **Settings → Photo analysis → Claude API key**, paste a key from <https://console.anthropic.com> and save it. On the phone the key is kept in the secure keychain (on web, in the browser's storage). It is only ever sent to Anthropic.
+On first run you set your targets. Photos work straight away in **Chat app** mode (free, see below). For automatic analysis, open **Settings → Photo analysis → My API key** and paste a key from <https://console.anthropic.com> and save it. On the phone the key is kept in the secure keychain (on web, in the browser's storage). It is only ever sent to Anthropic.
 
 Checks:
 
 ```bash
-npm test            # 44 unit tests (nutrition, planner, buffet, streak, AI mapping, queue, Open Food Facts…)
+npm test            # 49 unit tests (nutrition, planner, buffet, streak, AI mapping, queue, Open Food Facts…)
 npm run typecheck
 npm run lint
 ```
 
-## Two ways to call Claude
+## Three ways to analyse photos
 
-1. **My API key** (default) is for personal use. The app calls the Claude API directly with the key saved on the device.
-2. **My server** is for sharing the app or publishing it. The key lives on your server, not in the app. The server is the API route in `app/src/app/api/analyze+api.ts`. To deploy it on EAS Hosting:
+1. **Chat app** (free, the default). No API key. After you snap, Food Lens copies a set of instructions. You send the photo to the Claude or Gemini app (covered by the plan you already pay for), paste the instructions, copy the reply and paste it back into Food Lens. It takes about 10–15 seconds more per meal, and the result is the same review screen. Reading snack labels and measuring plates need an API key; use Barcode, or type the plate size, instead.
+2. **My API key** is for personal use. The app calls the Claude API directly with the key saved on the device.
+3. **My server** is for sharing the app or publishing it. The key lives on your server, not in the app. The server is the API route in `app/src/app/api/analyze+api.ts`. To deploy it on EAS Hosting:
 
    ```bash
    cd app

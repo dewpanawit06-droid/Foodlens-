@@ -161,11 +161,26 @@ export default function Settings() {
           value={settings.aiMode}
           onChange={(aiMode) => setSettings({ aiMode })}
           options={[
+            { value: 'chat', label: 'Chat app (free)' },
             { value: 'direct', label: 'My API key' },
             { value: 'proxy', label: 'My server' },
           ]}
         />
-        {settings.aiMode === 'direct' ? (
+        {settings.aiMode === 'chat' ? (
+          <View style={{ gap: 10 }}>
+            <T size={13} color={C.muted} style={{ lineHeight: 19 }}>
+              After each photo, Food Lens copies instructions for you. Send the photo to your chat app, then paste its answer back. It uses the plan you already pay for, so there’s no extra cost. Label reading and plate measuring need an API key; use Barcode or type the size instead.
+            </T>
+            <Chips
+              value={settings.chatApp ?? 'claude'}
+              onChange={(chatApp) => setSettings({ chatApp })}
+              options={[
+                { value: 'claude', label: 'Claude' },
+                { value: 'gemini', label: 'Gemini' },
+              ]}
+            />
+          </View>
+        ) : settings.aiMode === 'direct' ? (
           <View style={{ gap: 10 }}>
             <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
               <View>

@@ -10,7 +10,9 @@ import type { WhereFilter } from '../domain/planner';
 import { newId } from '../utils/id';
 
 export interface Settings {
-  aiMode: 'direct' | 'proxy';
+  /** chat = paste the reply from your own Claude/Gemini app (free); direct = API key; proxy = your server. */
+  aiMode: 'chat' | 'direct' | 'proxy';
+  chatApp: 'claude' | 'gemini';
   proxyUrl: string;
   /** Optional shared secret your server checks (FOODLENS_APP_TOKEN). */
   proxyToken: string;
@@ -80,7 +82,8 @@ const DEFAULT_PLATES: Plate[] = [
 ];
 
 export const DEFAULT_SETTINGS: Settings = {
-  aiMode: 'direct',
+  aiMode: 'chat',
+  chatApp: 'claude',
   proxyUrl: '',
   proxyToken: '',
   monthlyCapUsd: 5,

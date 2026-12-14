@@ -19,6 +19,7 @@ export default function Review() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const draft = useStore((st) => st.drafts.find((d) => d.id === id));
   const plates = useStore((st) => st.plates);
+  const chat = useStore((st) => st.settings.aiMode === 'chat');
   const items = useWork((w) => w.items);
   const setItems = useWork((w) => w.setItems);
   const [slot, setSlot] = useState<Slot>(() => slotForTime(new Date(draft?.createdAt ?? Date.now())));
@@ -53,7 +54,7 @@ export default function Review() {
 
   const plate = plates.find((p) => p.id === draft.plateId);
   const result = draft.result;
-  const waiting = draft.status === 'queued' || draft.status === 'analyzing';
+  const waiting = draft.status === 'queued' || draft.status === 'analyzing' || (chat && draft.status === 'failed');
   const kcal = Math.round(itemsMacros(items).kcal);
   const hasHidden = items.some((i) => i.hidden);
 
@@ -108,9 +109,9 @@ export default function Review() {
           <View style={{ position: 'absolute', inset: 0, backgroundColor: 'rgba(11,18,16,0.45)', alignItems: 'center', justifyContent: 'center', gap: 10 }}>
             <ActivityIndicator color="#6EE7B7" size="large" />
             <T w="bold" size={15} color={C.white}>
-              {draft.status === 'analyzing' ? 'Claude is looking at your food…' : draft.error ? 'Waiting for connection' : 'In the queue'}
+              {chat ? 'Waiting for your chat app' : draft.status === 'analyzing' ? 'Claude is looking at your food…' : draft.error ? 'Waiting for connection' : 'In the queue'}
             </T>
-            {draft.error ? (
+            {draft.error && !chat ? (
               <T size={12} color="#E2E8F0" style={{ textAlign: 'center', paddingHorizontal: 24 }}>
                 {draft.error}
               </T>
@@ -119,10 +120,11 @@ export default function Review() {
         ) : null}
       </View>
 
-      {draft.status === 'failed' ? (
+      {draft.status === 'failed' && !chat ? (
         <Banner tone="danger" title="Could not analyse this photo" body={draft.error} action={<Button label="Retry" kind="secondary" onPress={() => retryDraft(draft.id)} style={{ minHeight: 44 }} />} />
       ) : null}
-      {waiting ? <Banner tone="info" title="Your photo is safe" body="It stays saved until you log or discard it. You can leave this screen; it will appear on Today when ready." /> : null}
+      {chat && draft.status !== 'ready' ? <Button label="Analyse in your chat app" onPress={() => router.replace({ pathname: '/ask/[id]', params: { id: draft.id } })} /> : null}
+      {waiting && !chat ? <Banner tone="info" title="Your photo is safe" body="It stays saved until you log or discard it. You can leave this screen; it will appear on Today when ready." /> : null}
       {result?.notFood ? <Banner title="That doesn’t look like food" body="Add items by hand, or discard the photo." /> : null}
 
       {!waiting ? (

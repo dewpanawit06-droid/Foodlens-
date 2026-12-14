@@ -137,6 +137,14 @@
       "h": 844,
       "title": "16 \u00b7 Shopping list",
       "is_interactive": true
+    },
+    "AskChat.dc.html": {
+      "x": 2820,
+      "y": 1300,
+      "w": 390,
+      "h": 844,
+      "title": "17 \u00b7 Analyse in your chat app (free)",
+      "is_interactive": true
     }
   },
   "order": [
@@ -155,7 +163,8 @@
     "Passport.dc.html",
     "Settings.dc.html",
     "Onboarding.dc.html",
-    "Shopping.dc.html"
+    "Shopping.dc.html",
+    "AskChat.dc.html"
   ],
   "notes": {
     "title": {
@@ -168,9 +177,9 @@
     "row2": {
       "x": 0,
       "y": 1040,
-      "text": "Track it, fix it, keep it going",
+      "text": "Track it, fix it, keep it going \u2014 free with your chat plan",
       "kind": "title1",
-      "maxW": 2740
+      "maxW": 3210
     }
   },
   "designSystems": []

@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Food Lens – Analyse in your chat app</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Thai:wght@400;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+button,textarea{font-family:inherit}
+button:focus-visible,textarea:focus-visible{outline:3px solid #047857;outline-offset:2px}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F3F7F4; font-family: 'Plus Jakarta Sans', 'Noto Sans Thai', system-ui, sans-serif; color: #0F172A; display: flex; flex-direction: column; overflow: hidden">
+  <div style="display: flex; align-items: center; gap: 8px; padding: 16px 12px 8px">
+    <a href="Snap.dc.html" aria-label="Back" style="width: 44px; height: 44px; border-radius: 22px; display: flex; align-items: center; justify-content: center; color: #0F172A">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></a>
+    <div style="flex: 1; display: flex; flex-direction: column">
+      <h1 style="margin: 0; font-size: 20px; font-weight: 800">Analyse in your chat app</h1>
+      <span style="font-size: 12px; font-weight: 600; color: #475569">Free with your Claude or Gemini plan</span>
+    </div>
+  </div>
+
+  <div style="flex: 1; display: flex; flex-direction: column; gap: 12px; padding: 4px 20px 16px; min-height: 0">
+    <div style="display: flex; gap: 12px; align-items: center; background: #FFFFFF; border-radius: 20px; padding: 10px">
+      <div aria-label="Your meal photo" role="img" style="width: 64px; height: 64px; border-radius: 14px; background: radial-gradient(circle at 60% 55%, #7C5A2B 0 24%, #FFF7E0 25% 45%, #F5EFE3 46%); flex-shrink: 0"></div>
+      <div style="display: flex; flex-direction: column; gap: 6px; flex: 1">
+        <span style="font-size: 13px; font-weight: 700; color: #475569">Which app do you use?</span>
+        <div role="radiogroup" aria-label="Chat app" style="display: flex; gap: 6px">
+          <sc-for list="{{apps}}" as="a" hint-placeholder-count="2">
+            <button type="button" role="radio" aria-checked="{{a.pressed}}" onClick="{{a.pick}}" style="flex: 1; min-height: 40px; border-radius: 12px; border: 1px solid {{a.border}}; background: {{a.bg}}; color: {{a.fg}}; font-size: 13px; font-weight: 700; cursor: pointer">{{a.label}}</button>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+
+    <section style="background: #FFFFFF; border-radius: 20px; padding: 14px 16px; display: flex; flex-direction: column; gap: 12px">
+      <div style="display: flex; gap: 12px; align-items: center">
+        <span style="width: 28px; height: 28px; border-radius: 14px; background: {{s1bg}}; color: #FFFFFF; font-size: 13px; font-weight: 800; display: flex; align-items: center; justify-content: center; flex-shrink: 0">{{s1mark}}</span>
+        <div style="flex: 1; display: flex; flex-direction: column">
+          <span style="font-size: 15px; font-weight: 800">Copy the instructions</span>
+          <span style="font-size: 12px; color: #475569">Tells {{appName}} exactly how to answer</span>
+        </div>
+        <button type="button" onClick="{{copy}}" style="min-height: 40px; padding: 0 14px; border-radius: 12px; border: 1px solid #A7F3D0; background: #ECFDF5; color: #047857; font-size: 13px; font-weight: 800; cursor: pointer">{{copyLabel}}</button>
+      </div>
+      <div style="height: 1px; background: #EEF3F0"></div>
+      <div style="display: flex; gap: 12px; align-items: center">
+        <span style="width: 28px; height: 28px; border-radius: 14px; background: {{s2bg}}; color: #FFFFFF; font-size: 13px; font-weight: 800; display: flex; align-items: center; justify-content: center; flex-shrink: 0">{{s2mark}}</span>
+        <div style="flex: 1; display: flex; flex-direction: column">
+          <span style="font-size: 15px; font-weight: 800">Send the photo to {{appName}}</span>
+          <span style="font-size: 12px; color: #475569">Pick {{appName}} in the share sheet, then paste</span>
+        </div>
+        <button type="button" onClick="{{share}}" style="min-height: 40px; padding: 0 14px; border-radius: 12px; border: 1px solid #A7F3D0; background: #ECFDF5; color: #047857; font-size: 13px; font-weight: 800; cursor: pointer">Share</button>
+      </div>
+      <div style="height: 1px; background: #EEF3F0"></div>
+      <div style="display: flex; gap: 12px; align-items: flex-start">
+        <span style="width: 28px; height: 28px; border-radius: 14px; background: {{s3bg}}; color: #FFFFFF; font-size: 13px; font-weight: 800; display: flex; align-items: center; justify-content: center; flex-shrink: 0">{{s3mark}}</span>
+        <div style="flex: 1; display: flex; flex-direction: column; gap: 8px">
+          <span style="font-size: 15px; font-weight: 800">Copy the answer, come back</span>
+          <textarea aria-label="Answer from the chat app" readonly style="height: 76px; resize: none; border-radius: 12px; border: 1px solid #D9E5DE; background: #F8FAF9; padding: 10px; font-size: 11px; line-height: 15px; color: #475569; font-family: ui-monospace, monospace">{{answer}}</textarea>
+          <button type="button" onClick="{{paste}}" style="min-height: 44px; border-radius: 12px; border: 1px solid #D9E5DE; background: #FFFFFF; color: #0F172A; font-size: 14px; font-weight: 800; cursor: pointer">Paste answer</button>
+        </div>
+      </div>
+    </section>
+
+    <div role="status" style="display: {{statusDisplay}}; align-items: center; gap: 10px; background: #ECFDF5; border: 1px solid #A7F3D0; border-radius: 16px; padding: 12px 14px">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>
+      <span style="font-size: 14px; font-weight: 700; color: #065F46">Khao man gai · 4 items · 689 kcal</span>
+    </div>
+
+    <a href="Result.dc.html" aria-disabled="{{reviewDisabled}}" style="margin-top: auto; min-height: 56px; border-radius: 16px; background: #047857; opacity: {{reviewOpacity}}; color: #FFFFFF; display: flex; align-items: center; justify-content: center; text-decoration: none; font-size: 16px; font-weight: 800">Review meal</a>
+    <p style="margin: 0; font-size: 12px; color: #475569; line-height: 17px; text-align: center">No API key needed. Want it automatic? Add a key in Settings any time.</p>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { app: 'claude', copied: false, shared: false, pasted: false };
+  }
+  renderVals() {
+    const st = this.state;
+    const name = st.app === 'claude' ? 'Claude' : 'Gemini';
+    const apps = [['claude', 'Claude'], ['gemini', 'Gemini']].map(([id, label]) => {
+      const on = st.app === id;
+      return { label, pressed: on ? 'true' : 'false', bg: on ? '#047857' : '#FFFFFF', fg: on ? '#FFFFFF' : '#0F172A', border: on ? '#047857' : '#D9E5DE', pick: () => this.setState({ app: id }) };
+    });
+    const done = (b) => (b ? '#047857' : '#94A3B8');
+    return {
+      apps,
+      appName: name,
+      copy: () => this.setState({ copied: true }),
+      share: () => this.setState({ shared: true }),
+      paste: () => this.setState({ pasted: true }),
+      copyLabel: st.copied ? 'Copied ✓' : 'Copy',
+      s1bg: done(st.copied), s1mark: st.copied ? '✓' : '1',
+      s2bg: done(st.shared), s2mark: st.shared ? '✓' : '2',
+      s3bg: done(st.pasted), s3mark: st.pasted ? '✓' : '3',
+      answer: st.pasted ? '{"isFood":true,"title":"Khao man gai","titleLocal":"ข้าวมันไก่","cuisine":"THA","items":[{"name":"Chicken rice","grams":220,…}]}' : 'The answer from ' + name + ' appears here.',
+      statusDisplay: st.pasted ? 'flex' : 'none',
+      reviewOpacity: st.pasted ? '1' : '0.45',
+      reviewDisabled: st.pasted ? 'false' : 'true'
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -15,6 +15,16 @@ export async function askClaude(req: AiRequest): Promise<AiResponse> {
     throw new AiError(`This month's photo budget ($${settings.monthlyCapUsd.toFixed(2)}) is used up. Raise it in Settings.`, false, 'config');
   }
 
+  if (settings.aiMode === 'chat') {
+    throw new AiError(
+      req.task === 'meal'
+        ? 'Open the photo and use “Analyse in your chat app”.'
+        : 'Reading labels and measuring plates need an API key (Settings). Use Barcode, or type the plate size instead.',
+      false,
+      'config',
+    );
+  }
+
   let res: AiResponse;
   if (settings.aiMode === 'proxy') {
     if (!settings.proxyUrl) throw new AiError('Add your server address in Settings.', false, 'config');

@@ -69,7 +69,8 @@ export default function Snap() {
       st.addDraft(d);
       void processQueue();
       void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
-      if (mode === 'buffet') router.dismissTo('/buffet');
+      if (st.settings.aiMode === 'chat') router.replace({ pathname: '/ask/[id]', params: { id: d.id } });
+      else if (mode === 'buffet') router.dismissTo('/buffet');
       else router.replace({ pathname: '/review/[id]', params: { id: d.id } });
     } catch (e) {
       setError(e instanceof Error ? e.message : 'Could not save the photo');

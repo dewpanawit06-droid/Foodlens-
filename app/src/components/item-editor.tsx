@@ -10,7 +10,7 @@ import { Card, MacroTriplet, Stepper, T } from './ui';
 
 const SOURCE: Record<ItemSource, string> = {
   reference: 'Reference',
-  ai: 'Claude estimate',
+  ai: 'AI estimate',
   label: 'Pack label',
   openfoodfacts: 'Open Food Facts',
   recipe: 'My menu',
