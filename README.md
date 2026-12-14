@@ -30,6 +30,15 @@ Photos are never lost. If the phone is offline or the API fails, the photo stays
 
 All screens follow the **Food Lens claude-design canvas**: <https://claude.ai/artifact/XPizqknYwqxdoTzm8Fj4pv>. It has 17 boards, and a copy of each is in [`design/`](design/). The colours, type (Plus Jakarta Sans), spacing and copy in `app/src/theme.ts` and the screens come from those boards.
 
+## Use it on a phone, no computer needed
+
+Every push to `main` builds the web version and publishes it to GitHub Pages:
+**https://dewpanawit06-droid.github.io/Foodlens-/**
+
+Open it in Chrome (Android) or Safari (iPhone), then "Add to Home screen". It uses the
+free chat-app mode. Meals are saved in that browser on that phone. Use the same browser
+every time, and don't clear its site data.
+
 ## Run it
 
 You need Node 20+ and the Expo Go app on your phone, or a simulator.

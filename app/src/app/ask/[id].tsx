@@ -67,6 +67,18 @@ export default function AskInChat() {
     if (!draft) return;
     setError(null);
     if (Platform.OS === 'web') {
+      // Phone browsers can open the system share sheet with the photo; desktops download it.
+      try {
+        const blob = await (await fetch(draft.photoUri)).blob();
+        const file = new File([blob], 'meal.jpg', { type: blob.type || 'image/jpeg' });
+        if (navigator.canShare?.({ files: [file] })) {
+          await navigator.share({ files: [file] });
+          setShared(true);
+          return;
+        }
+      } catch (e) {
+        if (e instanceof Error && e.name === 'AbortError') return;
+      }
       const a = document.createElement('a');
       a.href = draft.photoUri;
       a.download = 'meal.jpg';
@@ -152,10 +164,10 @@ export default function AskInChat() {
               Send the photo to {name}
             </T>
             <T size={12} color={C.muted}>
-              {Platform.OS === 'web' ? `Download it, attach it in ${name}, then paste` : `Pick ${name} in the share sheet, then paste`}
+              {`Pick ${name} in the share sheet (or attach the photo there), then paste`}
             </T>
           </View>
-          <SmallButton label={Platform.OS === 'web' ? 'Save' : 'Share'} onPress={() => void share()} />
+          <SmallButton label="Share" onPress={() => void share()} />
         </View>
         <Divider />
         <View style={{ flexDirection: 'row', alignItems: 'flex-start', gap: 12 }}>
