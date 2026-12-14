@@ -67,4 +67,7 @@ describe('chat mode', () => {
     expect(grams('150 กรัม')).toBe(150);
     expect(grams('2.5')).toBe(2.5);
   });
+  it('never mistakes its own instructions for an answer', () => {
+    expect(() => parseChatAnswer(buildChatPrompt('Photo taken at 12:00.'))).toThrow(/instructions/);
+  });
 });

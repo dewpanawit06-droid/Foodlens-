@@ -41,10 +41,17 @@ const CODES = ['OTH', ...CUISINES.map((c) => c.code)];
 const SLOTS = ['breakfast', 'lunch', 'dinner', 'snack', 'unknown'] as const;
 
 /** The text the user pastes into their chat app together with the photo. */
+const PROMPT_START = 'Analyse the meal in the attached photo for my calorie-tracking app (Food Lens).';
+
+/** True when the text is our own instructions (still on the clipboard), not an answer. */
+export function isChatPrompt(text: string): boolean {
+  return text.includes(PROMPT_START);
+}
+
 export function buildChatPrompt(hint: string): string {
   const rules = SYSTEM_MEAL.replace('Return only the structured result.', '').trim();
   return [
-    'Analyse the meal in the attached photo for my calorie-tracking app (Food Lens).',
+    PROMPT_START,
     '',
     rules,
     '',
@@ -119,6 +126,7 @@ export function extractJson(text: string): unknown {
 
 /** Parse a pasted chat reply into the same shape the API returns. */
 export function parseChatAnswer(text: string): MealAnalysis {
+  if (isChatPrompt(text)) throw new ChatAnswerError('That’s the instructions, not the answer. Copy the reply from the chat app.');
   const m = LenientMeal.parse(extractJson(text));
   const items = m.items
     .map((x) => LenientItem.safeParse(x))

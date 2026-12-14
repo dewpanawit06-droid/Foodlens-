@@ -2,8 +2,8 @@ import * as Clipboard from 'expo-clipboard';
 import { Image } from 'expo-image';
 import { router, useLocalSearchParams } from 'expo-router';
 import * as Sharing from 'expo-sharing';
-import { useState } from 'react';
-import { Platform, Pressable, TextInput, View } from 'react-native';
+import { useEffect, useRef, useState } from 'react';
+import { AppState, Platform, Pressable, TextInput, View } from 'react-native';
 
 import { Icon } from '@/components/icons';
 import { Banner, Button, Card, Divider, Header, Screen, T } from '@/components/ui';
@@ -40,12 +40,36 @@ export default function AskInChat() {
   const draft = useStore((s) => s.drafts.find((d) => d.id === id));
   const app = useStore((s) => s.settings.chatApp ?? 'claude');
   const setSettings = useStore((s) => s.setSettings);
-  const [copied, setCopied] = useState(false);
-  const [shared, setShared] = useState(false);
+  const [sent, setSent] = useState(false);
   const [answer, setAnswer] = useState('');
   const [parsed, setParsed] = useState<MealAnalysis | null>(null);
   const [error, setError] = useState<string | null>(null);
   const name = CHAT_APP_NAME[app];
+  // The instructions we put on the clipboard: never mistake them for the answer.
+  const prompt = useRef('');
+  const done = useRef(false);
+
+  // Coming back from the chat app with the answer copied: read it without a Paste tap
+  // (Android; iOS would ask permission every time, so it keeps the Paste button).
+  useEffect(() => {
+    if (Platform.OS !== 'android') return;
+    const sub = AppState.addEventListener('change', (st) => {
+      if (st !== 'active' || done.current) return;
+      void Clipboard.getStringAsync().then((text) => {
+        if (!text.trim() || text === prompt.current) return;
+        const a = tryParse(text);
+        if (a) {
+          setAnswer(text);
+          setParsed(a);
+          setError(null);
+          if (a.isFood) finish(a);
+        }
+      });
+    });
+    return () => sub.remove();
+    // finish/tryParse only read the store and router; one listener for the screen's life.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   if (!draft) {
     return (
@@ -57,15 +81,25 @@ export default function AskInChat() {
     );
   }
 
-  async function copy() {
+  function tryParse(text: string): MealAnalysis | null {
+    try {
+      return parseChatAnswer(text);
+    } catch {
+      return null;
+    }
+  }
+
+  /** One tap: instructions go on the clipboard, the photo goes to the share sheet. */
+  async function send() {
     if (!draft) return;
-    await Clipboard.setStringAsync(buildChatPrompt(plateHint(draft)));
-    setCopied(true);
+    setError(null);
+    prompt.current = buildChatPrompt(plateHint(draft));
+    await Clipboard.setStringAsync(prompt.current);
+    await share();
   }
 
   async function share() {
     if (!draft) return;
-    setError(null);
     if (Platform.OS === 'web') {
       // Phone browsers can open the system share sheet with the photo; desktops download it.
       try {
@@ -73,7 +107,7 @@ export default function AskInChat() {
         const file = new File([blob], 'meal.jpg', { type: blob.type || 'image/jpeg' });
         if (navigator.canShare?.({ files: [file] })) {
           await navigator.share({ files: [file] });
-          setShared(true);
+          setSent(true);
           return;
         }
       } catch (e) {
@@ -83,12 +117,12 @@ export default function AskInChat() {
       a.href = draft.photoUri;
       a.download = 'meal.jpg';
       a.click();
-      setShared(true);
+      setSent(true);
       return;
     }
     if (!(await Sharing.isAvailableAsync())) return setError('Sharing isn’t available on this device. Attach the photo from your gallery instead.');
     await Sharing.shareAsync(draft.photoUri, { mimeType: 'image/jpeg', dialogTitle: `Send to ${name}`, UTI: 'public.jpeg' });
-    setShared(true);
+    setSent(true);
   }
 
   function read(text: string) {
@@ -107,12 +141,17 @@ export default function AskInChat() {
     read(await Clipboard.getStringAsync());
   }
 
-  function review() {
-    if (!draft || !parsed) return;
+  function finish(a: MealAnalysis) {
+    if (!draft || done.current) return;
+    done.current = true;
     const buffet = draft.mode === 'buffet';
-    applyMealAnalysis(draft.id, parsed);
+    applyMealAnalysis(draft.id, a);
     if (buffet) router.dismissTo('/buffet');
     else router.replace({ pathname: '/review/[id]', params: { id: draft.id } });
+  }
+
+  function review() {
+    if (parsed) finish(parsed);
   }
 
   const preview = parsed ? mapMealAnalysis(parsed, () => 'x') : null;
@@ -145,37 +184,29 @@ export default function AskInChat() {
 
       <Card style={{ gap: 12 }}>
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
-          <StepMark n={1} done={copied} />
-          <View style={{ flex: 1 }}>
-            <T w="heavy" size={15}>
-              Copy the instructions
-            </T>
-            <T size={12} color={C.muted}>
-              Tells {name} exactly how to answer
-            </T>
-          </View>
-          <SmallButton label={copied ? 'Copied ✓' : 'Copy'} onPress={() => void copy()} />
-        </View>
-        <Divider />
-        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
-          <StepMark n={2} done={shared} />
+          <StepMark n={1} done={sent} />
           <View style={{ flex: 1 }}>
             <T w="heavy" size={15}>
               Send the photo to {name}
             </T>
             <T size={12} color={C.muted}>
-              {`Pick ${name} in the share sheet (or attach the photo there), then paste`}
+              {`Instructions are copied too. In ${name}: paste, then send`}
             </T>
           </View>
-          <SmallButton label="Share" onPress={() => void share()} />
+          <SmallButton label={sent ? 'Again' : 'Send'} onPress={() => void send()} />
         </View>
         <Divider />
         <View style={{ flexDirection: 'row', alignItems: 'flex-start', gap: 12 }}>
-          <StepMark n={3} done={!!parsed} />
+          <StepMark n={2} done={!!parsed} />
           <View style={{ flex: 1, gap: 8 }}>
             <T w="heavy" size={15}>
               Copy the answer, come back
             </T>
+            {Platform.OS === 'android' ? (
+              <T size={12} color={C.muted}>
+                Food Lens picks it up by itself
+              </T>
+            ) : null}
             <TextInput
               value={answer}
               onChangeText={read}
