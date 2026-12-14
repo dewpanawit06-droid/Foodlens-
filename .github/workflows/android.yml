@@ -1,0 +1,55 @@
+# Builds an installable Android app (APK) on GitHub's computers and publishes it as a release.
+# Download on the phone: https://github.com/dewpanawit06-droid/Foodlens-/releases/latest
+# Signed with the Expo template's fixed debug key, so a newer APK installs over the old one
+# and keeps your data. Fine for personal use; not for the Play Store.
+name: Android app (APK)
+
+on:
+  push:
+    branches: [main]
+    paths: ['app/**', '.github/workflows/android.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: android
+  cancel-in-progress: true
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
+      - run: npm ci
+      - run: npx jest
+      - run: npx expo prebuild --platform android --no-install
+        env:
+          CI: '1'
+      - name: Build APK
+        working-directory: app/android
+        run: ./gradlew assembleRelease --no-daemon -PreactNativeArchitectures=arm64-v8a,armeabi-v7a
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp android/app/build/outputs/apk/release/app-release.apk food-lens.apk
+          gh release create "android-${{ github.run_number }}" food-lens.apk \
+            --title "Food Lens (Android) #${{ github.run_number }}" \
+            --notes "Tap food-lens.apk below to download, then open it to install. Built from ${GITHUB_SHA::7}." \
+            --latest

@@ -30,6 +30,13 @@ Photos are never lost. If the phone is offline or the API fails, the photo stays
 
 All screens follow the **Food Lens claude-design canvas**: <https://claude.ai/artifact/XPizqknYwqxdoTzm8Fj4pv>. It has 17 boards, and a copy of each is in [`design/`](design/). The colours, type (Plus Jakarta Sans), spacing and copy in `app/src/theme.ts` and the screens come from those boards.
 
+## Android app without a computer (APK)
+
+Every push that changes `app/` builds an APK on GitHub and publishes it as a release.
+On the phone, open **https://github.com/dewpanawit06-droid/Foodlens-/releases/latest**,
+tap `food-lens.apk`, then open it and allow "Install unknown apps" for your browser.
+A newer APK installs over the old one and keeps your meals.
+
 ## Use it on a phone, no computer needed
 
 Every push to `main` builds the web version and publishes it to GitHub Pages:
